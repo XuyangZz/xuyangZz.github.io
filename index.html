@@ -4,206 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XuyangZz</title>
-<meta name="description" content="XuyangZz 的技术博客：具身智能、机器人学习与大模型。">
-<link rel="alternate" type="application/rss+xml" title="XuyangZz" href="/feed.xml">
+<meta name="description" content="XuyangZz：学习具身智能，记录 AI 如何与机器人结合。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 安静、精确、研究者的笔记本；内容优先
-   IDEA: 一张工程数据表（datasheet）：窄标题条 + 共用基线的整齐面板
-   PICTURE: 标题条右侧一张“注意力热力图”，由文章标签共现生成
-   COLOUR and TYPE: 米白底 #faf9f5、近黑文字、陶土橙强调色 #c15f3c；Space Grotesk + Inter + Noto Sans SC
-   LAYOUT: 标题条 → 搜索与标签 → 左侧文章流（按年份）/ 右侧侧栏（关于、专题、订阅、推荐阅读） */
-:root{color-scheme:light dark;
---bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--mut:light-dark(#5e5d59,#a8a69e);
---line:light-dark(#e3dfd3,#3a3835);--zone:light-dark(#f0eee6,#2a2826);--cob:light-dark(#f0eee6,#262624);
---acc:light-dark(#c15f3c,#e08a68);--chip:light-dark(#f3f1ea,#2a2826)}
+/* VOICE: 安静、克制，像一本研究者的笔记本
+   IDEA: 一页纸的目录：名字、一句话、一列日期和标题
+   PICTURE: 没有插图，排版本身就是画面：大号衬线名字和整齐对齐的日期列
+   COLOUR and TYPE: 米白 #faf9f5、近黑 #141413、陶土橙只用于悬停；Noto Serif SC 标题 + Inter 正文
+   LAYOUT: 680px 单栏居中，名字 → 介绍 → 年份分组的列表 → 页脚 */
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--mut:light-dark(#73726c,#a3a198);--line:light-dark(#e6e2d6,#34322f);--acc:light-dark(#c15f3c,#e08a68)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-h1,h2,h3,.gro{font-family:"Space Grotesk","Noto Sans SC",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(48px,10vw,112px) 20px 56px}
+a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
-<header>
-<nav style="border-bottom:1px solid var(--line)">
-<div class="wrap" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-height:60px;padding-block:8px">
-<a href="#" style="text-decoration:none;font:600 20px 'Space Grotesk',sans-serif;letter-spacing:-.01em">XuyangZz</a>
-<div style="display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:15px">
-<a href="#posts" style="text-decoration:none">文章</a>
-<a href="#series" style="text-decoration:none">专题</a>
-<a href="#archive" style="text-decoration:none">归档</a>
-<a href="#about" style="text-decoration:none">关于</a>
-<a href="#subscribe" style="text-decoration:none">订阅</a>
-</div>
-</div>
-</nav>
-<section style="background:var(--cob);color:var(--ink);border-bottom:1px solid var(--line)">
-<div class="wrap" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(32px,5vw,64px)" id="heroGrid">
-<div>
-<h1 style="margin:0 0 14px;font-size:clamp(36px,6vw,56px);line-height:1.05;letter-spacing:-.02em">XuyangZz</h1>
-<p style="margin:0 0 22px;font-size:18px;max-width:34em;opacity:.92">记录我学习具身智能的过程：AI 如何与机器人结合，一步步走向通用物理机器人。写清楚原理，跑通代码和真机，留下可复现的笔记。</p>
-<div style="display:flex;gap:28px;flex-wrap:wrap" id="stats"></div>
-</div>
-<figure style="margin:0">
-<svg id="heat" viewBox="0 0 320 320" role="img" aria-label="标签共现热力图" style="width:100%;max-width:340px;display:block;margin-left:auto;aspect-ratio:1"></svg>
-<figcaption style="font-size:13px;opacity:.8;text-align:right;margin-top:8px">标签共现图：颜色越深，两个主题越常一起出现</figcaption>
-</figure>
-</div>
-</section>
+<div class="wrap">
+<header style="margin-bottom:56px">
+<h1 style="margin:0 0 14px;font:700 clamp(34px,6vw,44px)/1.1 'Noto Serif SC',serif;letter-spacing:-.01em"><a href="#">XuyangZz</a></h1>
+<p style="margin:0 0 14px;color:var(--mut)">学习具身智能，记录 AI 如何与机器人结合、走向通用物理机器人。</p>
+<a href="https://github.com/XuyangZz" style="font-size:15px;border-bottom:1px solid var(--line)">GitHub</a>
 </header>
-
 <style>
-.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding-block:22px;border-bottom:1px solid var(--line)}
-.search{flex:1 1 280px;position:relative}
-.search input{width:100%;height:46px;font:16px Inter,"Noto Sans SC",sans-serif;padding:0 44px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.search input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
-.search kbd{position:absolute;right:12px;top:12px;font:12px Inter,sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--mut)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:500 14px Inter,"Noto Sans SC",sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.chip:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding-block:32px 64px}
-.note{font-size:13px;color:var(--mut);margin:0 0 18px}
-.feat{background:var(--zone);border-radius:14px;padding:22px 24px;margin-bottom:34px}
-.feat .lab{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:6px}
-.feat h2{margin:0 0 8px;font-size:26px;line-height:1.2}
-.year{display:flex;align-items:baseline;gap:12px;margin:30px 0 4px}
-.year h2{margin:0;font-size:22px}
-.year span{color:var(--mut);font-size:14px}
-.post{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.post time{color:var(--mut);font-size:14px;padding-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.post h3{margin:0 0 6px;font-size:19px;line-height:1.35}
-.post h3 a{text-decoration:none}.post h3 a:hover{color:var(--acc)}
-.post p{margin:0 0 8px;color:var(--mut);font-size:15px}
-.meta{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
-.tag{color:var(--acc);background:none;border:0;padding:0;font:inherit;cursor:pointer}
-.more{margin-top:10px;font-size:15px;color:var(--ink);background:var(--zone);border-radius:10px;padding:12px 14px}
-.more pre{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;overflow-x:auto}
-.empty{padding:40px 0;color:var(--mut);text-align:center}
-.side section{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:34px}
-.side h2{font-size:17px;margin:0 0 10px}
-.side p{margin:0 0 10px;font-size:15px;color:var(--mut)}
-.ser{margin-bottom:14px}
-.ser b{display:block;font-size:15px;font-weight:600}
-.bar{height:6px;background:var(--chip);border-radius:6px;overflow:hidden;margin:6px 0 2px}
-.bar i{display:block;height:100%;background:var(--acc)}
-.ser small{color:var(--mut);font-size:13px}
-.arc{display:flex;justify-content:space-between;font-size:15px;padding:6px 0;border-bottom:1px dashed var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;color:var(--ink);font-family:inherit;min-height:40px;align-items:center}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);font:600 15px Inter,"Noto Sans SC",sans-serif;cursor:pointer}
-.btn.ghost{background:none;color:var(--acc)}
-.feed{display:flex;gap:8px;align-items:center;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
-.feed code{flex:1;overflow-wrap:anywhere}
-.reads li{margin-bottom:8px;font-size:15px}.reads li span{color:var(--mut);font-size:13px;display:block}
-footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mut);font-size:14px}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){#heroGrid{grid-template-columns:minmax(0,1fr)}#heat{margin:0 auto;max-width:260px}.post{grid-template-columns:minmax(0,1fr);gap:4px}.feat h2{font-size:22px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.yr{font:500 15px Inter,sans-serif;color:var(--mut);margin:40px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+li a{display:flex;gap:24px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+li time{flex:none;width:52px;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+li span{font-size:17px}
+li a:hover span,li a:focus-visible span{color:var(--acc)}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.note{font-size:13px;color:var(--mut);margin:0}
+article h2{font:700 clamp(26px,5vw,32px)/1.3 'Noto Serif SC',serif;margin:0 0 8px}
+article .meta{color:var(--mut);font-size:15px;margin:0 0 32px}
+article p{margin:0 0 20px}
+article pre{background:light-dark(#f0eee6,#2a2826);border-radius:8px;padding:14px 16px;font-size:14px;overflow-x:auto}
+.back{display:inline-block;font-size:15px;color:var(--mut);margin-bottom:32px}
+.back:hover{color:var(--acc)}
+footer{margin-top:72px;font-size:14px;color:var(--mut)}
+@media(max-width:480px){li a{gap:16px}li time{width:46px}}
 </style>
-<main class="wrap">
-<div class="tools" id="posts">
-<label class="search"><span style="position:absolute;left:-9999px">搜索文章</span><input id="q" type="search" placeholder="搜索标题、摘要或标签" autocomplete="off"><kbd>/</kbd></label>
-<div class="chips" id="chips"></div>
+<main id="main"></main>
+<footer>© <span id="yr"></span> XuyangZz</footer>
 </div>
-<div class="layout">
-<div>
-<p class="note">下面的文章都是示例内容，换成你自己的文章即可。</p>
-<div id="feat"></div>
-<div id="list" aria-live="polite"></div>
-</div>
-<aside class="side">
-<section id="about">
-<h2>关于我</h2>
-<p>我是 Xuyang，主要学习具身智能：VLA 模型、模仿学习、仿真到真机迁移，目标是理解如何做出通用的物理机器人。这里写论文笔记、动手实验和搭硬件时踩过的坑。</p>
-<p>联系方式：在这里填你的邮箱或 GitHub</p>
-</section>
-<section id="series">
-<h2>系列专题</h2>
-<div id="seriesList"></div>
-</section>
-<section id="archive">
-<h2>归档</h2>
-<div id="arcList"></div>
-</section>
-<section id="subscribe">
-<h2>订阅</h2>
-<p>用 RSS 阅读器订阅，新文章发布后第一时间看到。</p>
-<div class="feed"><code id="feedUrl">https://xuyangzz.github.io/feed.xml</code><button class="btn ghost" id="copyFeed" type="button">复制</button></div>
-<p id="copyMsg" style="font-size:13px;margin-top:6px" aria-live="polite"></p>
-</section>
-<section>
-<h2>推荐阅读</h2>
-<ul class="reads" style="padding-left:18px;margin:0">
-<li>Eric Jang<span>机器人学习与通用机器人随笔</span></li>
-<li>Chris Paxton<span>机器人与具身 AI 的研究动态</span></li>
-<li>Russ Tedrake<span>Underactuated Robotics 课程讲义</span></li>
-<li>Sergey Levine<span>机器人强化学习课程与讲座</span></li>
-<li>Chelsea Finn<span>机器人操作与模仿学习研究</span></li>
-<li>Pieter Abbeel<span>机器人学习研究与访谈</span></li>
-<li>Jim Fan<span>具身智能体与机器人基础模型</span></li>
-<li>Lilian Weng · Lil'Log<span>系统性的研究综述</span></li>
-<li>Andrej Karpathy<span>从零实现神经网络</span></li>
-<li>Sebastian Raschka<span>大模型研究进展解读</span></li>
-</ul>
-</section>
-</aside>
-</div>
-</main>
-<footer><div class="wrap" style="display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between"><span>© <span id="yr"></span> XuyangZz · 内容采用 CC BY-NC 4.0</span><span><a href="#">回到顶部</a></span></div></footer>
-
 <script>
 {
 const posts=[
-{id:"vla-map",t:"VLA 模型全景：从 RT-2 到 OpenVLA 和 π0",d:"2026-12-02",tags:["VLA","具身智能"],m:28,s:"把视觉-语言-动作模型放在一张图里比较：骨干网络、动作表示、训练数据和泛化能力。",series:"VLA 论文精读",feat:true,body:"VLA 的核心问题是如何把大模型的语义理解接到连续的机器人动作上。动作离散成 token、扩散头、流匹配头，是目前三条主要路线。"},
-{id:"diffusion-policy",t:"Diffusion Policy：为什么扩散模型适合输出动作",d:"2026-11-20",tags:["模仿学习","动手实现"],m:22,s:"多峰动作分布、时间一致性和动作块（action chunk），一篇讲清楚。",series:"VLA 论文精读",body:"同一个场景里，人类示教可能有好几种做法。回归模型会把它们平均成一个错误动作，扩散模型能保留多个模式。",code:"for t in reversed(range(T)):\n    eps = net(obs, a_t, t)\n    a_t = scheduler.step(eps, t, a_t)"},
-{id:"aloha-teleop",t:"花 3000 元搭一套双臂遥操作采数系统",d:"2026-10-29",tags:["硬件","数据采集"],m:18,s:"主从臂、相机标定和数据格式，参考 ALOHA 思路的低成本复现记录。",series:"从零做一个桌面机械臂",body:"数据质量决定模仿学习的上限。先保证相机和关节数据时间对齐，再追求示教数量。"},
-{id:"sim2real",t:"Sim-to-Real：域随机化到底随机什么",d:"2026-09-16",tags:["仿真","强化学习"],m:16,s:"质量、摩擦、延迟、光照和相机位姿，哪些参数最影响迁移效果。",body:"仿真和真机之间的差距主要来自动力学和感知两部分。随机化的范围要覆盖真实值，但太宽会让策略过于保守。"},
-{id:"isaac-mujoco",t:"MuJoCo 还是 Isaac Lab：机器人仿真器怎么选",d:"2026-08-08",tags:["仿真","工程实践"],m:12,s:"从物理精度、并行速度、渲染和上手难度四个方面比较。",body:"做操作任务和算法原型时 MuJoCo 更轻；需要上千个并行环境训练强化学习时，GPU 仿真更有优势。",code:"pip install mujoco\npython -m mujoco.viewer --mjcf=arm.xml"},
-{id:"world-model",t:"世界模型和机器人：预测下一帧能帮机器人做决策吗",d:"2026-06-25",tags:["世界模型","论文笔记"],m:20,s:"视频生成模型能否成为机器人的模拟器，现在的证据和局限。",series:"VLA 论文精读",body:"世界模型让机器人可以在“想象”里试错。难点在于长时程预测会累积误差，以及生成画面是否符合物理。"},
-{id:"saycan",t:"让大模型当机器人的规划器：SayCan 读后感",d:"2026-04-12",tags:["大模型","论文笔记"],m:14,s:"语言模型负责“该做什么”，价值函数负责“能不能做到”。",body:"大模型擅长分解任务，但不知道机器人在当前场景里能做什么。把语言打分和可执行性打分相乘，是一个简单有效的组合。"},
-{id:"arm-kinematics",t:"手推一次机械臂正逆运动学",d:"2025-12-05",tags:["动手实现","硬件"],m:24,s:"用 DH 参数推导 4 自由度机械臂，再和 IK 求解器对照。",series:"从零做一个桌面机械臂",body:"正运动学是矩阵连乘，逆运动学通常没有唯一解。先在纸上推一遍，再用数值方法验证。"},
-{id:"transformer-basics",t:"写给机器人方向的 Transformer 入门",d:"2025-10-10",tags:["大模型","动手实现"],m:18,s:"VLA 的骨干就是 Transformer。用 200 行代码理解注意力，再看它怎么吃图像和动作。",body:"图像切成 patch，动作切成 token，它们和文字一起送进同一个注意力网络，这就是很多 VLA 模型的基本结构。"}
+{id:"vla-map",t:"VLA 模型全景：从 RT-2 到 OpenVLA 和 π0",d:"2026-12-02",p:["视觉-语言-动作模型要解决的核心问题，是把大模型的语义理解接到连续的机器人动作上。","目前主要有三条路线：把动作离散成 token、在骨干网络后面接扩散头、或者接流匹配头。它们在动作精度、推理速度和训练数据需求上各有取舍。"]},
+{id:"diffusion-policy",t:"Diffusion Policy：为什么扩散模型适合输出动作",d:"2026-11-20",p:["同一个场景里，人类示教往往有好几种做法。回归模型会把它们平均成一个错误动作，扩散模型能保留多个模式。"],c:"for t in reversed(range(T)):\n    eps = net(obs, a_t, t)\n    a_t = scheduler.step(eps, t, a_t)"},
+{id:"teleop",t:"花 3000 元搭一套双臂遥操作采数系统",d:"2026-10-29",p:["数据质量决定模仿学习的上限。先保证相机和关节数据时间对齐，再追求示教数量。"]},
+{id:"sim2real",t:"Sim-to-Real：域随机化到底随机什么",d:"2026-09-16",p:["仿真和真机之间的差距主要来自动力学和感知两部分。随机化的范围要覆盖真实值，但太宽会让策略变得保守。"]},
+{id:"simulators",t:"MuJoCo 还是 Isaac Lab：机器人仿真器怎么选",d:"2026-08-08",p:["做操作任务和算法原型时 MuJoCo 更轻；需要上千个并行环境训练强化学习时，GPU 仿真更有优势。"]},
+{id:"world-model",t:"世界模型能帮机器人做决策吗",d:"2026-06-25",p:["世界模型让机器人可以在想象里试错。难点在于长时程预测会累积误差，以及生成画面是否符合物理。"]},
+{id:"saycan",t:"让大模型当机器人的规划器：SayCan 读后感",d:"2026-04-12",p:["语言模型负责判断该做什么，价值函数负责判断能不能做到，两者相乘就是一个简单有效的组合。"]},
+{id:"kinematics",t:"手推一次机械臂正逆运动学",d:"2025-12-05",p:["正运动学是矩阵连乘，逆运动学通常没有唯一解。先在纸上推一遍，再用数值方法验证。"]}
 ];
-const series=[{n:"VLA 论文精读",total:6},{n:"从零做一个桌面机械臂",total:5}];
-const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tags=[...new Set(posts.flatMap(p=>p.tags))];
-let tag="全部",yearF=null,open=null;
-$("#yr").textContent=new Date().getFullYear();
-$("#stats").innerHTML=[[posts.length,"篇文章"],[tags.length,"个主题"],[series.length,"个专题"]].map(([n,l])=>`<div><div class="gro" style="font-size:30px;font-weight:600;line-height:1">${n}</div><div style="font-size:14px;opacity:.85">${l}</div></div>`).join("");
-// 热力图
-{const n=tags.length,c=290/n,ox=26,svg=$("#heat");let h="";
-for(let i=0;i<n;i++)for(let j=0;j<n;j++){const k=posts.filter(p=>p.tags.includes(tags[i])&&p.tags.includes(tags[j])).length;const max=Math.max(...tags.map(t=>posts.filter(p=>p.tags.includes(t)).length));const o=i===j?0.95:Math.min(.9,.08+k/max*1.4);h+=`<rect x="${ox+j*c+1}" y="${ox+i*c+1}" width="${c-2}" height="${c-2}" rx="3" style="fill:var(--acc)" fill-opacity="${o.toFixed(2)}"><title>${esc(tags[i])} × ${esc(tags[j])}：${k} 篇</title></rect>`}
-tags.forEach((t,i)=>{h+=`<text x="${ox-6}" y="${ox+i*c+c/2+4}" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".7">${esc(t[0])}</text>`});
-svg.setAttribute("viewBox",`0 0 ${ox+290} ${ox+290}`);svg.innerHTML=h}
-function renderChips(){$("#chips").innerHTML=["全部",...tags].map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}</button>`).join("")}
-function match(p){const q=$("#q").value.trim().toLowerCase();
-return(tag==="全部"||p.tags.includes(tag))&&(!yearF||p.d.startsWith(yearF))&&(!q||(p.t+p.s+p.tags.join(" ")).toLowerCase().includes(q))}
-function postHTML(p){const isOpen=open===p.id;
-return `<article class="post" id="${p.id}"><time datetime="${p.d}">${p.d.slice(5).replace("-","月")}日</time><div><h3><a href="#${p.id}" data-open="${p.id}">${esc(p.t)}</a></h3><p>${esc(p.s)}</p><div class="meta"><span>${p.m} 分钟阅读</span>${p.series?`<span>专题：${esc(p.series)}</span>`:""}${p.tags.map(t=>`<button class="tag" type="button" data-t="${esc(t)}">#${esc(t)}</button>`).join("")}</div>${isOpen?`<div class="more">${esc(p.body)}${p.code?`<pre><code>${esc(p.code)}</code></pre>`:""}<div style="font-size:13px;color:var(--mut)">这里是摘要预览，正文会放在文章页。</div></div>`:""}</div></article>`}
-function render(){renderChips();
-const list=posts.filter(match).sort((a,b)=>b.d.localeCompare(a.d));
-const f=posts.find(p=>p.feat);const showFeat=f&&tag==="全部"&&!yearF&&!$("#q").value.trim();
-$("#feat").innerHTML=showFeat?`<div class="feat"><div class="lab">置顶</div><h2><a href="#${f.id}" data-open="${f.id}" style="text-decoration:none">${esc(f.t)}</a></h2><p style="margin:0 0 10px;color:var(--mut)">${esc(f.s)}</p><div class="meta"><span>${f.d}</span><span>${f.m} 分钟阅读</span></div></div>`:"";
-if(!list.length){$("#list").innerHTML=`<div class="empty">没有找到匹配的文章。<br><button class="btn ghost" type="button" id="reset" style="margin-top:12px">清除筛选</button></div>`;return}
-const ys=[...new Set(list.map(p=>p.d.slice(0,4)))];
-$("#list").innerHTML=(yearF||tag!=="全部"||$("#q").value.trim()?`<p class="note" style="margin-top:0">找到 ${list.length} 篇 · <button class="tag" type="button" id="reset">清除筛选</button></p>`:"")+ys.map(y=>{const ps=list.filter(p=>p.d.startsWith(y));return `<div class="year"><h2>${y}</h2><span>${ps.length} 篇</span></div>`+ps.map(postHTML).join("")}).join("")}
-$("#seriesList").innerHTML=series.map(s=>{const k=posts.filter(p=>p.series===s.n).length;return `<div class="ser"><b>${esc(s.n)}</b><div class="bar"><i style="width:${Math.round(k/s.total*100)}%"></i></div><small>已更新 ${k} / ${s.total} 篇</small></div>`}).join("");
-const yrs=[...new Set(posts.map(p=>p.d.slice(0,4)))].sort().reverse();
-$("#arcList").innerHTML=yrs.map(y=>`<button class="arc" type="button" data-y="${y}"><span>${y} 年</span><span style="color:var(--mut)">${posts.filter(p=>p.d.startsWith(y)).length} 篇</span></button>`).join("");
-document.addEventListener("click",e=>{const t=e.target.closest("[data-t]"),o=e.target.closest("[data-open]"),y=e.target.closest("[data-y]");
-if(t){tag=t.dataset.t;yearF=null;render();if(!t.classList.contains("chip"))$("#posts").scrollIntoView()}
-else if(y){yearF=yearF===y.dataset.y?null:y.dataset.y;tag="全部";render();$("#posts").scrollIntoView()}
-else if(o){e.preventDefault();open=open===o.dataset.open?null:o.dataset.open;render();document.getElementById(open||o.dataset.open)?.scrollIntoView({block:"nearest"})}
-else if(e.target.id==="reset"){tag="全部";yearF=null;$("#q").value="";render()}});
-$("#q").addEventListener("input",render);
-document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}if(e.key==="Escape"&&document.activeElement===$("#q")){$("#q").value="";render()}});
-$("#copyFeed").addEventListener("click",()=>{const fail=()=>$("#copyMsg").textContent="复制失败，请手动选中地址";try{navigator.clipboard.writeText($("#feedUrl").textContent).then(()=>$("#copyMsg").textContent="已复制订阅地址",fail)}catch(err){fail()}});
-render();
+const main=document.getElementById("main");
+document.getElementById("yr").textContent=new Date().getFullYear();
+function list(){
+  const ys=[...new Set(posts.map(p=>p.d.slice(0,4)))];
+  main.innerHTML=`<p class="note">以下是示例文章，之后换成你自己的。</p>`+ys.map(y=>`<h2 class="yr">${y}</h2><ul>`+posts.filter(p=>p.d.startsWith(y)).map(p=>`<li><a href="#${p.id}"><time datetime="${p.d}">${p.d.slice(5).replace("-","/")}</time><span>${esc(p.t)}</span></a></li>`).join("")+`</ul>`).join("");
+}
+function show(p){
+  main.innerHTML=`<a class="back" href="#">← 所有文章</a><article><h2>${esc(p.t)}</h2><p class="meta">${p.d}</p>${p.p.map(x=>`<p>${esc(x)}</p>`).join("")}${p.c?`<pre><code>${esc(p.c)}</code></pre>`:""}</article>`;
+  window.scrollTo(0,0);
+}
+function route(){const p=posts.find(x=>x.id===location.hash.slice(1));p?show(p):list();document.title=p?p.t+" · XuyangZz":"XuyangZz"}
+addEventListener("hashchange",route);route();
 }
 </script>
 </body>
