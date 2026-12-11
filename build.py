@@ -65,8 +65,9 @@ article hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 .wrap .toc a.on{color:var(--acc);border-left-color:var(--acc)}
 html{scroll-behavior:smooth}
 article h2,article h3{scroll-margin-top:24px}
-@media(min-width:1200px){
-.toc{position:fixed;top:96px;left:calc(50% - 360px - 280px);width:240px;max-height:calc(100vh - 140px);overflow-y:auto;margin:0;font-size:14px}
+@media(min-width:900px){
+.wrap:has(.toc){margin-left:max(280px,calc(50% - 360px));margin-right:auto}
+.toc{position:fixed;top:96px;left:max(24px,calc(50% - 360px - 260px));width:220px;max-height:calc(100vh - 140px);overflow-y:auto;margin:0;font-size:14px}
 .toc summary{display:none}
 }
 footer{margin-top:72px;font-size:14px;color:var(--mut)}
@@ -74,7 +75,7 @@ footer{margin-top:72px;font-size:14px;color:var(--mut)}
 """
 
 TOC_JS = """<script>
-(()=>{const d=document.getElementById('toc'),mq=matchMedia('(min-width:1200px)');
+(()=>{const d=document.getElementById('toc'),mq=matchMedia('(min-width:900px)');
 const sync=()=>{if(mq.matches)d.open=true};sync();mq.addEventListener('change',sync);
 const links=[...d.querySelectorAll('a')],hs=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
 d.addEventListener('click',e=>{if(e.target.tagName==='A'&&!mq.matches)d.open=false});
