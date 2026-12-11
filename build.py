@@ -41,6 +41,8 @@ article h3{font:700 19px/1.5 'Noto Serif SC',serif;margin:36px 0 12px}
 article p,article ul,article ol{margin:0 0 20px}
 article li{margin-bottom:6px}
 article a{color:var(--acc);border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+article blockquote{margin:0 0 28px;padding:10px 16px;border-left:3px solid var(--acc);background:rgba(127,127,127,.07);border-radius:0 6px 6px 0;font-size:15px;color:var(--mut)}
+article blockquote p{margin:0}
 article code{font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 article pre{background:var(--zone);border-radius:8px;padding:14px 16px;overflow-x:auto}
 article pre code{background:none;padding:0;overflow-wrap:normal}

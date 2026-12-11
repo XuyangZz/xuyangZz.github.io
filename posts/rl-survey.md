@@ -6,6 +6,8 @@ date: 2026-12-11
 
 **强化学习的八个经典算法，是怎样被逼出来的**
 
+> 本文涉及的所有数据的程序都在我的仓库中：[github.com/XuyangZz/xuyangZz.github.io/tree/master/posts/rl-survey-code](https://github.com/XuyangZz/xuyangZz.github.io/tree/master/posts/rl-survey-code)
+
 
 
 ## 摘　要
