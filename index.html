@@ -45,6 +45,21 @@ article table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6
 article th,article td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 article th{font-weight:600}
 article hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.toc{margin:0 0 36px;font-size:15px;line-height:1.5}
+.toc summary{cursor:pointer;color:var(--mut);padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:" ▾"}
+.toc[open] summary::after{content:" ▴"}
+.wrap .toc ol{list-style:none;margin:8px 0 0;padding:0}
+.wrap .toc a{border-bottom:0;display:block;padding:5px 0 5px 12px;border-left:2px solid transparent;color:var(--mut)}
+.wrap .toc a:hover{color:var(--ink)}
+.wrap .toc a.on{color:var(--acc);border-left-color:var(--acc)}
+html{scroll-behavior:smooth}
+article h2,article h3{scroll-margin-top:24px}
+@media(min-width:1200px){
+.toc{position:fixed;top:96px;left:calc(50% - 360px - 280px);width:240px;max-height:calc(100vh - 140px);overflow-y:auto;margin:0;font-size:14px}
+.toc summary{display:none}
+}
 footer{margin-top:72px;font-size:14px;color:var(--mut)}
 @media(max-width:480px){ul.list a{gap:16px}ul.list time{width:46px}article table{font-size:14px}}
 </style>

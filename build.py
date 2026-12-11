@@ -54,8 +54,33 @@ article table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6
 article th,article td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 article th{font-weight:600}
 article hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.toc{margin:0 0 36px;font-size:15px;line-height:1.5}
+.toc summary{cursor:pointer;color:var(--mut);padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:" ▾"}
+.toc[open] summary::after{content:" ▴"}
+.wrap .toc ol{list-style:none;margin:8px 0 0;padding:0}
+.wrap .toc a{border-bottom:0;display:block;padding:5px 0 5px 12px;border-left:2px solid transparent;color:var(--mut)}
+.wrap .toc a:hover{color:var(--ink)}
+.wrap .toc a.on{color:var(--acc);border-left-color:var(--acc)}
+html{scroll-behavior:smooth}
+article h2,article h3{scroll-margin-top:24px}
+@media(min-width:1200px){
+.toc{position:fixed;top:96px;left:calc(50% - 360px - 280px);width:240px;max-height:calc(100vh - 140px);overflow-y:auto;margin:0;font-size:14px}
+.toc summary{display:none}
+}
 footer{margin-top:72px;font-size:14px;color:var(--mut)}
 @media(max-width:480px){ul.list a{gap:16px}ul.list time{width:46px}article table{font-size:14px}}
+"""
+
+TOC_JS = """<script>
+(()=>{const d=document.getElementById('toc'),mq=matchMedia('(min-width:1200px)');
+const sync=()=>{if(mq.matches)d.open=true};sync();mq.addEventListener('change',sync);
+const links=[...d.querySelectorAll('a')],hs=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+d.addEventListener('click',e=>{if(e.target.tagName==='A'&&!mq.matches)d.open=false});
+const on=()=>{let k=0;hs.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<120)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',on,{passive:true});on()})();
+</script>
 """
 
 def page(title, body, desc=""):
@@ -104,8 +129,16 @@ posts.sort(reverse=True)
 YEAR = max([d[:4] for d, *_ in posts] or ["2026"])
 
 for date, title, slug, md in posts:
-    body = f'<a class="back" href="../">← XuyangZz</a>\n<article>\n{render(md)}\n</article>'
-    body = body.replace("</h1>", f'</h1>\n<p class="meta">{date}</p>', 1)
+    art = render(md)
+    # drop the hand-written 目录 section; the sidebar replaces it
+    art = re.sub(r'<h2 id="目-录">.*?</h2>\s*<ul>.*?</ul>\s*', '', art, count=1, flags=re.S)
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', art)
+    toc = ""
+    if len(heads) >= 3:
+        links = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
+        toc = f'<details class="toc" id="toc"><summary>目录</summary><nav aria-label="目录"><ol>{links}</ol></nav></details>\n' + TOC_JS
+    body = f'<a class="back" href="../">← XuyangZz</a>\n<article>\n{art}\n</article>'
+    body = body.replace("</h1>", f'</h1>\n<p class="meta">{date}</p>\n{toc}', 1)
     (ROOT / "posts" / f"{slug}.html").write_text(page(f"{title} · XuyangZz", body, title), encoding="utf-8")
 
 items = []
