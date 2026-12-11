@@ -15,7 +15,7 @@ and the homepage index.html. Put pictures in images/ and link them as
 import html, pathlib, re, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent
-INTRO = "这里记录我的思考：技术、学习，和生活里慢慢想明白的事。接下来我最专注的方向是具身智能。"
+INTRO = "这里记录我的思考：技术、学习，和生活里慢慢想明白的事。"
 
 CSS = """
 :root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--mut:light-dark(#73726c,#a3a198);--line:light-dark(#e6e2d6,#34322f);--acc:light-dark(#c15f3c,#e08a68);--zone:light-dark(#f0eee6,#2a2826)}
