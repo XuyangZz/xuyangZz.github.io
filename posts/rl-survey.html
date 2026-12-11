@@ -74,12 +74,12 @@ footer{margin-top:72px;font-size:14px;color:var(--mut)}
 <p><strong>强化学习的八个经典算法，是怎样被逼出来的</strong></p>
 <details class="toc" id="toc"><summary>目录</summary><nav aria-label="目录"><ol><li><a href="#摘-要">摘　要</a></li><li><a href="#引子-一个会自己试错的机器">引子　一个会自己试错的机器</a></li><li><a href="#第一章-强化学习到底在干什么">第一章　强化学习到底在干什么？</a></li><li><a href="#第二章-动态规划地图在手怎么走最省力">第二章　动态规划：地图在手，怎么走最省力？</a></li><li><a href="#第三章-时序差分地图没了能不能边走边学">第三章　时序差分：地图没了，能不能边走边学？</a></li><li><a href="#第四章-q-learning不知道地图也能学会往哪走">第四章　Q-learning：不知道地图，也能学会往哪走</a></li><li><a href="#第五章-dqn迷宫变成一张照片">第五章　DQN：迷宫变成一张照片</a></li><li><a href="#第六章-策略梯度不给动作打分直接学怎么动">第六章　策略梯度：不给动作打分，直接学怎么动</a></li><li><a href="#第七章-trpo-与-ppo每一步迈多大才安全">第七章　TRPO 与 PPO：每一步，迈多大才安全</a></li><li><a href="#第八章-alphago-zero-与-alphazero自己当自己的老师">第八章　AlphaGo Zero 与 AlphaZero：自己当自己的老师</a></li><li><a href="#第九章-rlhf-与-grpo奖励说不清的时候">第九章　RLHF 与 GRPO：奖励说不清的时候</a></li><li><a href="#第十章-结合专业八个算法今天在人工智能里各站在哪儿">第十章　结合专业：八个算法，今天在人工智能里各站在哪儿</a></li><li><a href="#第十一章-回头看八次卡住三个棘手的问题">第十一章　回头看：八次卡住，三个棘手的问题</a></li><li><a href="#参考文献">参考文献</a></li><li><a href="#附录-a-迷宫与符号">附录 A　迷宫与符号</a></li><li><a href="#附录-b-实验脚本清单">附录 B　实验脚本清单</a></li></ol></nav></details>
 <script>
-(()=>{const d=document.getElementById('toc'),mq=matchMedia('(min-width:900px)');
+addEventListener('DOMContentLoaded',()=>{const d=document.getElementById('toc'),mq=matchMedia('(min-width:900px)');
 const sync=()=>{if(mq.matches)d.open=true};sync();mq.addEventListener('change',sync);
 const links=[...d.querySelectorAll('a')],hs=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
 d.addEventListener('click',e=>{if(e.target.tagName==='A'&&!mq.matches)d.open=false});
 const on=()=>{let k=0;hs.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<120)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
-addEventListener('scroll',on,{passive:true});on()})();
+addEventListener('scroll',on,{passive:true});on()});
 </script>
 <h2 id="摘-要">摘　要</h2>
 <p>强化学习要解决的问题是：在没有标准答案、只有延迟分数的情况下，学会一连串的决定。本文用同一座 4×4 的小迷宫贯穿全文，每一章只改变迷宫的一个条件，让上一章的办法失灵，由此引出下一个算法，依次讲解动态规划、时序差分、Q-learning、DQN、策略梯度与 Actor-Critic、TRPO 与 PPO、AlphaGo Zero 与 AlphaZero、RLHF 与 GRPO。每个算法都回到提出者当时的处境，依据论文、博士论文和教材，说明他们卡在哪里、怎么想到的。正文里的算例数字，都由可运行的 Python 小实验算出，实验覆盖迷宫、悬崖行走和井字棋。结合人工智能专业，文章最后把八个算法放进大模型后训练、四足机器人、数学证明和会搜索的语言模型里，看它们今天各站在哪里，并用迷宫比了一次擂台：在这座小迷宫里，1989 年的 Q-learning 并不比 2017 年的 PPO 慢，后来的算法是为迷宫里没有的条件而来的。全文归纳出贯穿八次转折的三个反复出现的棘手问题：功劳算给谁，试新路还是走老路，不知道地图；以及仍然没有解决的三件事：奖励从哪来，规则从哪来，训练稳不稳。</p>

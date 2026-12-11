@@ -75,12 +75,12 @@ footer{margin-top:72px;font-size:14px;color:var(--mut)}
 """
 
 TOC_JS = """<script>
-(()=>{const d=document.getElementById('toc'),mq=matchMedia('(min-width:900px)');
+addEventListener('DOMContentLoaded',()=>{const d=document.getElementById('toc'),mq=matchMedia('(min-width:900px)');
 const sync=()=>{if(mq.matches)d.open=true};sync();mq.addEventListener('change',sync);
 const links=[...d.querySelectorAll('a')],hs=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
 d.addEventListener('click',e=>{if(e.target.tagName==='A'&&!mq.matches)d.open=false});
 const on=()=>{let k=0;hs.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<120)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
-addEventListener('scroll',on,{passive:true});on()})();
+addEventListener('scroll',on,{passive:true});on()});
 </script>
 """
 
