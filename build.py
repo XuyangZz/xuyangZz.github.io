@@ -138,7 +138,8 @@ for date, title, slug, md in posts:
         links = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
         toc = f'<details class="toc" id="toc"><summary>目录</summary><nav aria-label="目录"><ol>{links}</ol></nav></details>\n' + TOC_JS
     body = f'<a class="back" href="../">← XuyangZz</a>\n<article>\n{art}\n</article>'
-    body = body.replace("</h1>", f'</h1>\n<p class="meta">{date}</p>\n{toc}', 1)
+    body = body.replace("</h1>", f'</h1>\n<p class="meta">{date}</p>', 1)
+    body = body.replace("<h2", toc + "<h2", 1)
     (ROOT / "posts" / f"{slug}.html").write_text(page(f"{title} · XuyangZz", body, title), encoding="utf-8")
 
 items = []
