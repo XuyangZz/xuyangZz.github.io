@@ -4,78 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XuyangZz</title>
-<meta name="description" content="XuyangZz：学习具身智能，记录 AI 如何与机器人结合。">
+<meta name="description" content="这里记录我的思考：技术、学习，和生活里慢慢想明白的事。接下来我最专注的方向是具身智能。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 安静、克制，像一本研究者的笔记本
-   IDEA: 一页纸的目录：名字、一句话、一列日期和标题
-   PICTURE: 没有插图，排版本身就是画面：大号衬线名字和整齐对齐的日期列
-   COLOUR and TYPE: 米白 #faf9f5、近黑 #141413、陶土橙只用于悬停；Noto Serif SC 标题 + Inter 正文
-   LAYOUT: 680px 单栏居中，名字 → 介绍 → 年份分组的列表 → 页脚 */
-:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--mut:light-dark(#73726c,#a3a198);--line:light-dark(#e6e2d6,#34322f);--acc:light-dark(#c15f3c,#e08a68)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--mut:light-dark(#73726c,#a3a198);--line:light-dark(#e6e2d6,#34322f);--acc:light-dark(#c15f3c,#e08a68);--zone:light-dark(#f0eee6,#2a2826)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wrap{max-width:680px;margin:0 auto;padding:clamp(48px,10vw,112px) 20px 56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(48px,10vw,104px) 20px 56px}
 a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+h1.name{margin:0 0 14px;font:700 clamp(34px,6vw,44px)/1.1 'Noto Serif SC',serif;letter-spacing:-.01em}
+.intro{margin:0 0 14px;color:var(--mut)}
+.gh{font-size:15px;border-bottom:1px solid var(--line)}
+.yr{font:500 15px Inter,sans-serif;color:var(--mut);margin:40px 0 8px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list a{display:flex;gap:24px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+ul.list time{flex:none;width:52px;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+ul.list a:hover span{color:var(--acc)}
+.back{display:inline-block;font-size:15px;color:var(--mut);margin-bottom:36px}
+.back:hover{color:var(--acc)}
+.meta{color:var(--mut);font-size:15px;margin:-8px 0 36px}
+article h1{font:700 clamp(28px,5vw,36px)/1.25 'Noto Serif SC',serif;margin:0 0 16px}
+article h2{font:700 24px/1.4 'Noto Serif SC',serif;margin:56px 0 16px}
+article h3{font:700 19px/1.5 'Noto Serif SC',serif;margin:36px 0 12px}
+article p,article ul,article ol{margin:0 0 20px}
+article li{margin-bottom:6px}
+article a{color:var(--acc);border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+article code{font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+article pre{background:var(--zone);border-radius:8px;padding:14px 16px;overflow-x:auto}
+article pre code{background:none;padding:0;overflow-wrap:normal}
+article figure{margin:28px 0}
+article img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+article figcaption{font-size:14px;color:var(--mut);text-align:center;margin-top:8px}
+article figure.miss{border:1px dashed var(--line);border-radius:8px;padding:18px 16px}
+article figure.miss figcaption{margin:0}
+.tbl{overflow-x:auto;margin:0 0 24px}
+article table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+article th,article td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article th{font-weight:600}
+article hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+footer{margin-top:72px;font-size:14px;color:var(--mut)}
+@media(max-width:480px){ul.list a{gap:16px}ul.list time{width:46px}article table{font-size:14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header style="margin-bottom:56px">
-<h1 style="margin:0 0 14px;font:700 clamp(34px,6vw,44px)/1.1 'Noto Serif SC',serif;letter-spacing:-.01em"><a href="#">XuyangZz</a></h1>
-<p style="margin:0 0 14px;color:var(--mut)">学习具身智能，记录 AI 如何与机器人结合、走向通用物理机器人。</p>
-<a href="https://github.com/XuyangZz" style="font-size:15px;border-bottom:1px solid var(--line)">GitHub</a>
+<h1 class="name"><a href="./">XuyangZz</a></h1>
+<p class="intro">这里记录我的思考：技术、学习，和生活里慢慢想明白的事。接下来我最专注的方向是具身智能。</p>
+<a class="gh" href="https://github.com/XuyangZz">GitHub</a>
 </header>
-<style>
-.yr{font:500 15px Inter,sans-serif;color:var(--mut);margin:40px 0 8px}
-ul{list-style:none;margin:0;padding:0}
-li a{display:flex;gap:24px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
-li time{flex:none;width:52px;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
-li span{font-size:17px}
-li a:hover span,li a:focus-visible span{color:var(--acc)}
-a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
-.note{font-size:13px;color:var(--mut);margin:0}
-article h2{font:700 clamp(26px,5vw,32px)/1.3 'Noto Serif SC',serif;margin:0 0 8px}
-article .meta{color:var(--mut);font-size:15px;margin:0 0 32px}
-article p{margin:0 0 20px}
-article pre{background:light-dark(#f0eee6,#2a2826);border-radius:8px;padding:14px 16px;font-size:14px;overflow-x:auto}
-.back{display:inline-block;font-size:15px;color:var(--mut);margin-bottom:32px}
-.back:hover{color:var(--acc)}
-footer{margin-top:72px;font-size:14px;color:var(--mut)}
-@media(max-width:480px){li a{gap:16px}li time{width:46px}}
-</style>
-<main id="main"></main>
-<footer>© <span id="yr"></span> XuyangZz</footer>
+<main>
+<h2 class="yr">2026</h2><ul class="list"><li><a href="posts/rl-survey.html"><time datetime="2026-12-11">12/11</time><span>同一座迷宫，八次卡住</span></a></li></ul>
+</main>
+<footer>© 2026 XuyangZz</footer>
 </div>
-<script>
-{
-const posts=[
-{id:"vla-map",t:"VLA 模型全景：从 RT-2 到 OpenVLA 和 π0",d:"2026-12-02",p:["视觉-语言-动作模型要解决的核心问题，是把大模型的语义理解接到连续的机器人动作上。","目前主要有三条路线：把动作离散成 token、在骨干网络后面接扩散头、或者接流匹配头。它们在动作精度、推理速度和训练数据需求上各有取舍。"]},
-{id:"diffusion-policy",t:"Diffusion Policy：为什么扩散模型适合输出动作",d:"2026-11-20",p:["同一个场景里，人类示教往往有好几种做法。回归模型会把它们平均成一个错误动作，扩散模型能保留多个模式。"],c:"for t in reversed(range(T)):\n    eps = net(obs, a_t, t)\n    a_t = scheduler.step(eps, t, a_t)"},
-{id:"teleop",t:"花 3000 元搭一套双臂遥操作采数系统",d:"2026-10-29",p:["数据质量决定模仿学习的上限。先保证相机和关节数据时间对齐，再追求示教数量。"]},
-{id:"sim2real",t:"Sim-to-Real：域随机化到底随机什么",d:"2026-09-16",p:["仿真和真机之间的差距主要来自动力学和感知两部分。随机化的范围要覆盖真实值，但太宽会让策略变得保守。"]},
-{id:"simulators",t:"MuJoCo 还是 Isaac Lab：机器人仿真器怎么选",d:"2026-08-08",p:["做操作任务和算法原型时 MuJoCo 更轻；需要上千个并行环境训练强化学习时，GPU 仿真更有优势。"]},
-{id:"world-model",t:"世界模型能帮机器人做决策吗",d:"2026-06-25",p:["世界模型让机器人可以在想象里试错。难点在于长时程预测会累积误差，以及生成画面是否符合物理。"]},
-{id:"saycan",t:"让大模型当机器人的规划器：SayCan 读后感",d:"2026-04-12",p:["语言模型负责判断该做什么，价值函数负责判断能不能做到，两者相乘就是一个简单有效的组合。"]},
-{id:"kinematics",t:"手推一次机械臂正逆运动学",d:"2025-12-05",p:["正运动学是矩阵连乘，逆运动学通常没有唯一解。先在纸上推一遍，再用数值方法验证。"]}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const main=document.getElementById("main");
-document.getElementById("yr").textContent=new Date().getFullYear();
-function list(){
-  const ys=[...new Set(posts.map(p=>p.d.slice(0,4)))];
-  main.innerHTML=`<p class="note">以下是示例文章，之后换成你自己的。</p>`+ys.map(y=>`<h2 class="yr">${y}</h2><ul>`+posts.filter(p=>p.d.startsWith(y)).map(p=>`<li><a href="#${p.id}"><time datetime="${p.d}">${p.d.slice(5).replace("-","/")}</time><span>${esc(p.t)}</span></a></li>`).join("")+`</ul>`).join("");
-}
-function show(p){
-  main.innerHTML=`<a class="back" href="#">← 所有文章</a><article><h2>${esc(p.t)}</h2><p class="meta">${p.d}</p>${p.p.map(x=>`<p>${esc(x)}</p>`).join("")}${p.c?`<pre><code>${esc(p.c)}</code></pre>`:""}</article>`;
-  window.scrollTo(0,0);
-}
-function route(){const p=posts.find(x=>x.id===location.hash.slice(1));p?show(p):list();document.title=p?p.t+" · XuyangZz":"XuyangZz"}
-addEventListener("hashchange",route);route();
-}
-</script>
 </body>
 </html>
