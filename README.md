@@ -4,11 +4,20 @@ My blog: https://xuyangzz.github.io
 
 | Folder | Section | What goes there | In RSS |
 | --- | --- | --- | --- |
-| `daily/` | Daily Log | Raw notes on what I learned that day | No |
 | `essays/` | Essays | Finished thinking on one topic | Yes |
 | `projects/` | Projects | Build logs: process, problems, fixes (one file per project) | Yes |
+| `daily/` | Daily Log | Raw notes on what I learned that day | No |
 
 (`posts/` holds the first essay, kept there so its link does not change.)
+
+## Two languages
+
+Every note is published in Chinese and English, and the page says which one it was written in.
+
+- `my-note.md` is the original.
+- `my-note.en.md` (for a Chinese original) or `my-note.zh.md` (for an English one) is the translation, with its own `title:`.
+
+The build does not translate. Claude writes the translation file when publishing. If it is missing, the note goes up in the original language only and the build prints a warning. When you edit an original, update its translation too. The language is guessed from the text; set `lang: zh` or `lang: en` if the guess is wrong.
 
 ## Publish
 

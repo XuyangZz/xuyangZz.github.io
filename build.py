@@ -7,8 +7,12 @@ optional when the file name holds the date (2026-12-23.md):
 ---
 title: My title
 date: 2026-12-23
+lang: zh        # optional: zh or en, guessed from the text if left out
 draft: false
 ---
+
+Every note is published in Chinese and English. <name>.md is the original;
+put the translation next to it as <name>.en.md or <name>.zh.md.
 
 Then run `python3 build.py` (needs pandoc). GitHub Actions runs it on every
 push to master. See README.md for the Obsidian syntax that works.
@@ -24,13 +28,14 @@ INTRO = "Notes on what I learn, think through, and build."
 
 # To rename a section, change "title". "dir" is the folder and the URL.
 SECTIONS = [
-    {"dir": "daily", "title": "Daily Log", "feed": False,
-     "blurb": "Raw notes on what I learn each day. Unpolished, mostly for me."},
     {"dir": "essays", "title": "Essays", "feed": True, "also": ["posts"],
      "blurb": "My current thinking on one question or topic, written to be read."},
     {"dir": "projects", "title": "Projects", "feed": True,
      "blurb": "Build logs: what I made, what broke, and how I fixed it."},
+    {"dir": "daily", "title": "Daily Log", "feed": False,
+     "blurb": "Raw notes on what I learn each day. Unpolished, mostly for me."},
 ]
+LANGS = {"zh": ("Chinese", "中文", "zh-CN"), "en": ("English", "English", "en")}
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif")
 
 CSS = """
@@ -57,6 +62,10 @@ section.sec h2{font:700 22px/1.4 'Noto Serif SC',serif;margin:0 0 2px}
 section.sec h2 a:hover,.more:hover{color:var(--acc)}
 .blurb{margin:0 0 8px;color:var(--mut);font-size:15px}
 .more{display:inline-block;margin-top:8px;font-size:15px;color:var(--mut)}
+.lang{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:-24px 0 36px;font-size:14px;color:var(--mut)}
+article .lang a,article .lang span{border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--mut)}
+article .lang a:hover{color:var(--acc)}
+article .lang span{background:var(--zone);color:var(--ink)}
 article mark{background:color-mix(in srgb,var(--acc) 25%,transparent);color:inherit;padding:0 2px}
 article math[display=block]{overflow-x:auto;overflow-y:hidden;margin:0 0 20px;padding:4px 0}
 .meta{color:var(--mut);font-size:15px;margin:-8px 0 36px}
@@ -150,6 +159,10 @@ def read_note(path):
         text = text[m.end():]
     return meta, text
 
+def guess_lang(md):
+    text = re.sub(r"```[\s\S]*?```|`[^`\n]*`|https?://\S+", "", md)
+    return "zh" if len(re.findall(r"[\u4e00-\u9fff]", text)) > len(re.findall(r"[A-Za-z]+", text)) else "en"
+
 def note_date(meta, path):
     found = re.search(r"\d{4}-\d{2}-\d{2}", meta.get("date") or path.stem)
     if not found:
@@ -180,14 +193,14 @@ def find_image(name, note):
         if f.is_file() and f.resolve().is_relative_to(ROOT / "images"):
             return f.resolve().relative_to(ROOT).as_posix()
 
-def obsidian(md, note, index):
+def obsidian(md, note, index, code):
     def swap(m):
         if m["keep"]:
             return m["keep"]
         if m["comment"]:
             return ""
         if m["mark"]:
-            return f'<mark>{obsidian(m["mark"], note, index)}</mark>'
+            return f'<mark>{obsidian(m["mark"], note, index, code)}</mark>'
         target, *label = re.split(r"\\?\|", m["link"], maxsplit=1)
         label = label[0].strip() if label else ""
         name, _, heading = target.strip().partition("#")
@@ -205,9 +218,12 @@ def obsidian(md, note, index):
         frag = "#" + quote(anchor(heading)) if heading and not heading.startswith("^") else ""
         if not name:
             return f"[{text}]({frag})"
-        url = index.get(pathlib.Path(name).name.removesuffix(".md").lower())
+        found = index.get(pathlib.Path(name).name.removesuffix(".md").lower())
         # A note that is not published stays plain text.
-        return f"[{text}](../{quote(url)}{frag})" if url else text
+        if not found:
+            return text
+        url = found["versions"].get(code, found["versions"][found["lang"]])["url"]
+        return f"[{text}](../{quote(url)}{frag})"
     return OBSIDIAN.sub(swap, md)
 
 def render(md):
@@ -226,10 +242,14 @@ def nav(current="", base="../"):
                     for s in SECTIONS)
     return f'<nav class="top"><a href="{base}">{AUTHOR}</a>{links}</nav>'
 
+def shown(note):
+    """The version that lists and the feed point to: English if there is one."""
+    return note["versions"].get("en", note["versions"][note["lang"]])
+
 def rows(notes, base):
     return "".join(
-        f'<li><a href="{base}{quote(n["url"])}"><time datetime="{n["date"]}">{n["date"][5:].replace("-", "/")}</time>'
-        f'<span{lang(n["title"])}>{html.escape(n["title"])}</span></a></li>' for n in notes)
+        f'<li><a href="{base}{quote(v["url"])}"><time datetime="{n["date"]}">{n["date"][5:].replace("-", "/")}</time>'
+        f'<span{lang(v["title"])}>{html.escape(v["title"])}</span></a></li>' for n in notes for v in [shown(n)])
 
 def by_year(notes, base):
     years = sorted({n["date"][:4] for n in notes}, reverse=True)
@@ -237,49 +257,82 @@ def by_year(notes, base):
                    for y in years) or '<p class="blurb">Nothing here yet.</p>'
 
 def collect():
-    notes, seen = [], {}
+    notes, index = [], {}
     for sec in SECTIONS:
         for folder in [sec["dir"], *sec.get("also", [])]:
-            for path in sorted((ROOT / folder).glob("*.md")):
+            paths = sorted((ROOT / folder).glob("*.md"))
+            originals = {p.stem for p in paths if not re.search(r"\.(zh|en)$", p.stem)}
+            for path in paths:
+                if re.search(r"\.(zh|en)$", path.stem):
+                    if path.stem[:-3] not in originals:
+                        sys.exit(f"{path.relative_to(ROOT)}: translation without an original {path.stem[:-3]}.md")
+                    continue
                 meta, md = read_note(path)
                 if path.stem.lower() == "readme" or meta.get("draft", "").lower() == "true":
                     continue
-                url = f"{folder}/{path.stem}.html"
-                notes.append({"section": sec, "path": path, "url": url, "md": md,
-                              "date": note_date(meta, path), "title": note_title(meta, md, path)})
-                seen.setdefault(path.stem.lower(), url)
+                code = meta.get("lang", "").lower()[:2] or guess_lang(md)
+                if code not in LANGS:
+                    sys.exit(f"{path.relative_to(ROOT)}: lang must be zh or en")
+                other = "en" if code == "zh" else "zh"
+                note = {"section": sec, "lang": code, "date": note_date(meta, path), "versions": {
+                    code: {"path": path, "md": md, "url": f"{folder}/{path.stem}.html",
+                           "title": note_title(meta, md, path)}}}
+                translation = path.with_name(f"{path.stem}.{other}.md")
+                if translation.is_file():
+                    t_meta, t_md = read_note(translation)
+                    note["versions"][other] = {"path": translation, "md": t_md, "url": f"{folder}/{path.stem}.{other}.html",
+                                               "title": note_title(t_meta, t_md, path)}
+                else:
+                    print(f"::warning::{path.relative_to(ROOT)}: no translation ({translation.name}), publishing {LANGS[code][0]} only")
+                notes.append(note)
+                index.setdefault(path.stem.lower(), note)
     for n in notes:
-        seen.setdefault(n["title"].lower(), n["url"])
-    notes.sort(key=lambda n: (n["date"], n["url"]), reverse=True)
-    return notes, seen
+        for v in n["versions"].values():
+            index.setdefault(v["title"].lower(), n)
+    notes.sort(key=lambda n: (n["date"], n["versions"][n["lang"]]["url"]), reverse=True)
+    return notes, index
 
-def build_note(n, index, year):
-    art = render(obsidian(n["md"], n["path"], index))
+def switcher(note, code):
+    """Says which language the note was written in and links to the other one."""
+    parts = [f'Originally written in {LANGS[note["lang"]][0]} ·' if len(note["versions"]) > 1
+             else f'Originally written in {LANGS[note["lang"]][0]}']
+    if len(note["versions"]) > 1:
+        for c, v in sorted(note["versions"].items(), key=lambda kv: kv[0] != note["lang"]):
+            name = f'{LANGS[c][1]} ({"original" if c == note["lang"] else "translation"})'
+            href = quote(pathlib.Path(v["url"]).name)
+            parts.append(f'<span aria-current="page">{name}</span>' if c == code
+                         else f'<a href="{href}" hreflang="{LANGS[c][2]}">{name}</a>')
+    return f'<div class="lang">{"".join(parts)}</div>'
+
+def build_version(note, code, index, year):
+    v = note["versions"][code]
+    art = render(obsidian(v["md"], v["path"], index, code))
     # drop a hand-written contents section; the sidebar replaces it
     art = re.sub(r'<h2 id="(?:目-录|contents)">.*?</h2>\s*<ul>.*?</ul>\s*', '', art, count=1, flags=re.S)
     if not art.lstrip().startswith("<h1"):
-        art = f'<h1>{html.escape(n["title"])}</h1>\n{art}'
-    art = art.replace("</h1>", f'</h1>\n<p class="meta">{n["date"]}</p>', 1)
+        art = f'<h1>{html.escape(v["title"])}</h1>\n{art}'
+    plain = re.search(r"<p>(.*?)</p>", art, re.S)
+    v["summary"] = html.unescape(re.sub(r"<[^>]+>", "", plain[1]))[:200] if plain else ""
+    art = art.replace("</h1>", f'</h1>\n<p class="meta">{note["date"]}</p>\n{switcher(note, code)}', 1)
     heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', art)
     if len(heads) >= 3:
         links = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
         toc = f'<details class="toc" id="toc"><summary>Contents</summary><nav aria-label="Contents"><ol>{links}</ol></nav></details>\n' + TOC_JS
         art = art.replace("<h2", toc + "<h2", 1)
-    body = f'{nav(n["section"]["dir"])}\n<article{lang(n["md"])}>\n{art}\n</article>'
-    plain = re.search(r"<p>(.*?)</p>", art[art.index('class="meta"') + 20:], re.S)
-    n["summary"] = html.unescape(re.sub(r"<[^>]+>", "", plain[1]))[:200] if plain else ""
-    (OUT / n["url"]).parent.mkdir(parents=True, exist_ok=True)
-    (OUT / n["url"]).write_text(page(f'{n["title"]} · {AUTHOR}', body, n["title"], year), encoding="utf-8")
+    body = f'{nav(note["section"]["dir"])}\n<article lang="{LANGS[code][2]}">\n{art}\n</article>'
+    (OUT / v["url"]).parent.mkdir(parents=True, exist_ok=True)
+    (OUT / v["url"]).write_text(page(f'{v["title"]} · {AUTHOR}', body, v["title"], year), encoding="utf-8")
 
 def feed(notes):
     items = []
     for n in (n for n in notes if n["section"]["feed"]):
-        link = f'{SITE_URL}/{quote(n["url"])}'
+        v = shown(n)
+        link = f'{SITE_URL}/{quote(v["url"])}'
         when = datetime.datetime.fromisoformat(n["date"] + "T12:00:00+00:00")
-        items.append(f'<item><title>{html.escape(n["title"])}</title><link>{link}</link><guid>{link}</guid>'
+        items.append(f'<item><title>{html.escape(v["title"])}</title><link>{link}</link><guid>{link}</guid>'
                      f'<pubDate>{email.utils.format_datetime(when)}</pubDate>'
                      f'<category>{html.escape(n["section"]["title"])}</category>'
-                     f'<description>{html.escape(n["summary"])}</description></item>')
+                     f'<description>{html.escape(v["summary"])}</description></item>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
             f'<title>{AUTHOR}</title><link>{SITE_URL}/</link><description>{html.escape(INTRO)}</description>\n'
             + "\n".join(items) + "\n</channel></rss>\n")
@@ -292,7 +345,8 @@ def main():
     if (ROOT / "images").is_dir():
         shutil.copytree(ROOT / "images", OUT / "images")
     for n in notes:
-        build_note(n, index, year)
+        for code in n["versions"]:
+            build_version(n, code, index, year)
 
     home = ""
     for sec in SECTIONS:
