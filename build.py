@@ -293,15 +293,15 @@ def collect():
     return notes, index
 
 def switcher(note, code):
-    """Says which language the note was written in and links to the other one."""
-    parts = [f'Originally written in {LANGS[note["lang"]][0]} ·' if len(note["versions"]) > 1
-             else f'Originally written in {LANGS[note["lang"]][0]}']
-    if len(note["versions"]) > 1:
-        for c, v in sorted(note["versions"].items(), key=lambda kv: kv[0] != note["lang"]):
-            name = f'{LANGS[c][1]} ({"original" if c == note["lang"] else "translation"})'
-            href = quote(pathlib.Path(v["url"]).name)
-            parts.append(f'<span aria-current="page">{name}</span>' if c == code
-                         else f'<a href="{href}" hreflang="{LANGS[c][2]}">{name}</a>')
+    """Links between the two languages of a note; nothing when there is only one."""
+    if len(note["versions"]) < 2:
+        return ""
+    parts = []
+    for c, v in sorted(note["versions"].items(), key=lambda kv: kv[0] != note["lang"]):
+        name = LANGS[c][1]
+        href = quote(pathlib.Path(v["url"]).name)
+        parts.append(f'<span aria-current="page">{name}</span>' if c == code
+                     else f'<a href="{href}" hreflang="{LANGS[c][2]}">{name}</a>')
     return f'<div class="lang">{"".join(parts)}</div>'
 
 def build_version(note, code, index, year):
