@@ -179,6 +179,8 @@ It is 13 seconds quicker, and most of that is not from moving faster but from no
 - Gemini in charge and the continuous move have not yet run together on the real arm.
 - The plate was 27 cm from the axis the arm turns on, close to the limit of its reach.
 
-Next come 20 runs in a row with everything moved around each time, aiming for at least 16 successes. So far only a red cube has been tested, and the program recognises it by its red colour, so after that I will switch to a white cube to see how well the approach generalises across colours. Then come the other two tasks: moving the white bar from slot to slot, and putting rings on a peg.
+Next come 20 runs in a row with everything moved around each time, aiming for at least 16 successes. So far only a red cube has been tested, and the program recognises it by its red colour, so after that I will switch to a white cube to see how well the approach generalises across colours.
+
+I have also started on the other two tasks, and each has its own post: [[so101-slot-swap|moving a white bar from slot to slot]] and [[so101-ring-stack|putting rings on a peg]].
 
 The 3D model of the arm in the videos comes from [SO-ARM100 by TheRobotStudio](https://github.com/TheRobotStudio/SO-ARM100) and Ekumen (Apache-2.0). The decisions were made by Gemini Robotics-ER 2 (preview), and the simulations run in MuJoCo.

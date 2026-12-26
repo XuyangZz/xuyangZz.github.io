@@ -165,6 +165,8 @@ The log of that run showed three more things to smooth out. Before gripping, the
 - The box has to face the base or be turned clockwise. Turned the other way, the wrist would have to twist to its other side, and I have not checked yet whether the camera cable is long enough for that.
 - Gemini has not directed this task on the real arm yet.
 
-Next I will move the box, swap in the other direction and do several swaps in a row, and then let Gemini decide. After that comes the third task: putting rings on a peg.
+Next I will move the box, swap in the other direction and do several swaps in a row, and then let Gemini decide.
+
+I have also started on the third task, which the next post covers: [[so101-ring-stack|putting rings on a peg]].
 
 The 3D model of the arm in the videos comes from [SO-ARM100 by TheRobotStudio](https://github.com/TheRobotStudio/SO-ARM100) and Ekumen (Apache-2.0). The offline photo tests used Gemini Robotics-ER 2 (preview), and the simulations run in MuJoCo.

@@ -165,6 +165,8 @@ Claude 从这次记录里重新量了关节摩擦，肩部和肘部是原先估�
 - 盒子只能正对底座，或者顺时针转。逆时针转的话，手腕要往另一边拧，还没检查相机的线够不够长。
 - Gemini 还没有在真机上指挥过这个任务。
 
-下一步是挪盒子、换方向，连着换几次，再交给 Gemini 决定。然后是第三个任务：把环套到柱子上。
+下一步是挪盒子、换方向，连着换几次，再交给 Gemini 决定。
+
+第三个任务也已经开始做了，写在下一篇：[[so101-ring-stack|把环套到柱子上]]。
 
 视频里手臂的三维模型来自 [TheRobotStudio 的 SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) 和 Ekumen（Apache-2.0）。离线看照片用的是 Gemini Robotics-ER 2 预览版，仿真用的是 MuJoCo。
