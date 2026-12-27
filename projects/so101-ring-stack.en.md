@@ -8,6 +8,8 @@ A peg, a flat ring and a tall ring on a desk. The arm has to put the big one on 
 
 We started on the code at 8 p.m. on December 24, and at 8 the next morning the real arm put both rings on for the first time. Only the recording showed that the tall ring had been partly luck. After the motion was changed, the real arm did it twice more in the early morning of December 26, both rings on each time, the second time with Gemini in charge.
 
+From that afternoon the arm did it over and over on its own: rings on, rings off, lay them out somewhere else and start again. By the evening it had run 36 cycles, 31 of them complete. Early on December 27 it learned one more thing: when a part falls over, it stands it up again and carries on.
+
 <figure><video controls autoplay muted loop playsinline preload="metadata" poster="../images/so101-ring-stack/hero.jpg" src="../images/so101-ring-stack/hero.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>The first time the real arm put both rings on, at real speed, about 1 minute. Left: the camera above the desk. Right: the camera on the wrist.</figcaption></figure>
 
 ## 1 Task and difficulties
@@ -26,7 +28,7 @@ Three things make it hard:
 
 The overall approach is the same as in [[so101-cube-plate|the first task]]: write the rules and get them working in simulation, measure a few numbers, let a fixed program decide on the real arm first, then hand over to Gemini. This task went through all four steps.
 
-"Zero-shot" again means no demonstrations and no trained model. In the first complete run both rings went on at the first try, but the tall one was partly luck (section 6). After the motion was changed there were two more runs; both rings went on each time, with one ring needing a second try in each (sections 9 and 10).
+"Zero-shot" again means no demonstrations and no trained model. In the first complete run both rings went on at the first try, but the tall one was partly luck (section 6). After the motion was changed there were two more runs; both rings went on each time, with one ring needing a second try in each (sections 9 and 10). Running many cycles in a row and standing fallen parts up are covered in sections 11 and 12.
 
 ### 2.1 What the rules are
 
@@ -34,14 +36,15 @@ The rules are programs Claude wrote, not a learned model:
 
 | Layer | Rules |
 | --- | --- |
-| Seeing | Fit outlines of the measured sizes; the parts are all white, so on a green mat they are found as "not green enough" and "brighter than the surroundings" |
-| Deciding | Fixed program: flat ring first, then tall; a photo check after each |
+| Seeing | Fit outlines of the measured sizes; the parts are all white, so on a green mat they are found as "not green enough" and "brighter than the surroundings"; parts lying down or standing on edge are fitted too |
+| Deciding | Fixed program: flat ring first, then tall; a photo check after each; if something has fallen, rolled away or stands too close, tidy up first |
 | Moving | Tilt the ring 38 degrees, bring the low edge about 3 mm below the top of the post, pull outward from the inner side while swaying left and right; level it and lower it almost without force |
-| Letting go | The ring is at least 4.5 mm down the post and the front feet of the arm's base have not moved in the overhead photo; then close on nothing to confirm it dropped |
+| Letting go | The ring is at least 4.5 mm down the post (if nothing is touched on the way, it goes on to 6.5 mm), the wrist camera sees the top of the post inside the hole, and the front feet of the arm's base have not moved in the overhead photo; then close on nothing to confirm it dropped |
 | Verifying | A new photo: the ring is on the peg, in the right order |
+| Tidying up | Pinch a fallen part, tip it up and let go so that it stands up on its own (section 12) |
 | Guardrails | Same as in the first task; stop and ask after two failures in a row |
 
-The check on the base feet was added just before the last run on the real arm.
+The check on the base feet was added just before the run directed by Gemini; the wrist camera check and the tidying up came later, with the repeated runs.
 
 ### 2.2 What Gemini can and cannot do
 
@@ -50,6 +53,8 @@ With Gemini, only the "deciding" layer changes. It gets a photo of the part of t
 It hands back what it sees, which rings are already on the peg, the next step (stack a ring, done, ask for help), a point for the ring and one for the peg, and a reason. What it says is on the peg has to agree with local recognition, and both points have to be within 28 pixels (about 22 mm) of where local recognition found the parts. Otherwise the arm does not move. The motion is not its business either.
 
 In this task the order is already written in the instruction, so it has very little to decide. The program around the model is its harness (why that word applies is in the [[so101-cube-plate|first post]]).
+
+The repeated runs and the tidying up are decided by the local program alone; Gemini takes no part in them.
 
 ## 3 Summary of problems
 
@@ -62,6 +67,10 @@ In this task the order is already written in the instruction, so it has very lit
 | Positions from the photo are 3 mm further out than the hand | Let the arm measure this itself and correct it |
 | Pushing down tips the arm's base, and the program thinks the ring has arrived | Stop pushing, let the ring drop |
 | The base was bolted down in simulation, so nothing ever went wrong there | Let the simulated base just stand on the desk too |
+| Taking the rings off dragged the peg over | Grip the base instead |
+| Photo and arm disagree on the left-right scale | Measure the scale in the self-calibration too |
+| A fallen part meant stopping to wait for a person | Let the arm stand it up |
+| A fallen stack would not stand up | Turn the wrist 180 degrees so that the camera faces outward |
 
 Two rules held throughout: none of the parts may be fixed, and every move of the real arm is recorded by both cameras. The recordings were meant for these posts and turned out to be the main way of finding out what was wrong.
 
@@ -188,7 +197,7 @@ The same 50 layouts, including a wrist 1 degree off, photo positions 3 mm too fa
 
 The 3 mm offset should go as well. The base is not fixed, so one bump and the calibration is out of date, and repeating the whole calibration every time is too much trouble.
 
-So the arm measures it by itself: it puts the flat ring down in empty spots 6 times, takes a photo each time, and compares where the hand thought it was with where the photo shows it. Closing the fingers only centres the ring along the direction they close in, so every other time the wrist is turned by 60 degrees, which covers both directions. It takes about a minute and a half, nobody has to touch anything, and all three tasks can use the result.
+So the arm measures it by itself: it puts the flat ring down in empty spots 6 times, takes a photo each time, and compares where the hand thought it was with where the photo shows it. Closing the fingers only centres the ring along the direction they close in, so every other time the wrist is turned by 60 degrees, which covers both directions. It takes about a minute and a half, nobody has to touch anything, and all three tasks can use the result. Running many cycles later turned up a left-right scale difference as well (section 11.3).
 
 ![Simulation, with photo positions set 3 mm too far out and 2 mm to the right on purpose. Blue dots: where the hand thought it put the ring. Arrows point to where the photo shows it, 10 times enlarged. Grey circles: the peg and the tall ring](../images/so101-ring-stack/aim-en.svg)
 
@@ -220,21 +229,90 @@ Both rings ended up on the peg, 102 seconds in all. The flat ring did not go on 
 
 Compared with the run without Gemini, each decision costs about 5 seconds more of waiting. The movements come from the same program, so they look just as smooth.
 
-## 11 Discussion
+## 11 Failures in repeated runs
+
+One success does not tell skill from luck; that takes many runs in a row. So the arm got one more step: after stacking, it takes the tall ring and then the flat ring off by itself, puts them down in empty spots, and starts the next cycle.
+
+Nobody was standing by the power plug this time, so a few more guards went in: if a servo reaches 52 °C, the arm folds up and rests until it has cooled to 44 °C; if 3 cycles in a row fail to get the rings on, a ring will not come off or a photo cannot be read, it parks and waits for a person.
+
+<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-ring-stack/cycle.jpg" src="../images/so101-ring-stack/cycle.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>One complete cycle at real speed: both rings on, then off again and laid out. Left: the camera above the desk. Right: the camera on the wrist.</figcaption></figure>
+
+### 11.1 Results of 36 cycles
+
+From the afternoon into the evening of December 26 the arm ran 36 cycles. 31 were complete, with one stretch of 21 in a row without any trouble, and nobody touched the desk. Putting both rings on took about 50 seconds, taking them off about 45. After recalibrating, the flat ring went on at the first try 27 times out of 28, the tall ring 21 times out of 27. The hottest servo reached 44 °C.
+
+A fixed program decided the order, not Gemini: 30 cycles would have needed 90 calls, more than the free limit of 20 a day.
+
+<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-ring-stack/cycles31.jpg" src="../images/so101-ring-stack/cycles31.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>The 31 complete cycles at 40 times the speed, seen from above. The number at the top left is the cycle.</figcaption></figure>
+
+### 11.2 Five failures
+
+| Failure | Fix |
+| --- | --- |
+| One corrupted packet on the serial line stopped the whole program | Ask again; only 8 bad packets in a row count as a lost connection |
+| The flat ring ended up standing on its edge, like a coin | Push it over |
+| Gripped too high when taking rings off, the peg was dragged over | Grip the base |
+| The hand pressed on the mat while dragging, and the peg did not arrive | Don't press down; check with a photo after the drag |
+| The flat ring was let go without being on the post and rolled aside | Check once more before letting go |
+
+<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-ring-stack/fails.jpg" src="../images/so101-ring-stack/fails.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>Three of them at twice the speed: 1, the flat ring is let go without being on the post and rolls aside; 2, the flat ring ends up on its edge; 3, the peg is dragged over while the rings are taken off. Left: the camera above the desk. Right: the camera on the wrist.</figcaption></figure>
+
+The check added after the last one measures, with the wrist camera, how far the top of the post is from the centre of the hole. In all 63 releases on the real arm on December 26 where the ring really was on, it was within 6.1 mm; in the one where it was let go without being on, 7.6 mm. Now the arm does not let go above 9 mm (6.8 mm if the ring is not all the way down yet).
+
+### 11.3 Left-right scale between photo and arm
+
+The success rate went up mostly thanks to recalibrating. The self-calibration of section 8 only measures how far everything is shifted. Running many cycles showed that sideways, the distances in the photo and those of the arm also differ by about 1.6%. Near the middle this hardly matters; with the ring and the peg on opposite sides it adds up to about 4 mm, and the scoop only tolerates 2 to 3.
+
+Calibration now puts the flat ring down in 9 places and measures shift, rotation and sideways scale together, in about 3 minutes.
+
+## 12 Standing fallen parts back up
+
+The peg only stands on the desk, so one brush and it falls. Until then the arm could only stop and wait for a person.
+
+### 12.1 How it stands them up
+
+Two fingers holding a part can only turn it the way the hand turns, so it takes two steps. First, with the fingers pointing straight down, pinch the lying part and turn the wrist so that it lies along the direction of the arm. Then pinch it again with the hand tilted and move along the arm while tilting the other way, so that the part turns by about 60 degrees with its base pointing down. When it touches the desk, let go. Its own weight does the rest: a tall ring leaning less than 36 degrees, or a peg leaning less than 53, stands back up.
+
+The other cases have their own way: a flat ring standing on its edge gets pushed over; a ring that rolled far away, or a peg pushed out of reach, is pinched with the hand leaning forward and brought back; if parts stand too close for the fingers, one ring is moved to an empty spot. Only when the same thing fails twice in a row does the arm stop and wait.
+
+### 12.2 Simulation and the first real try
+
+When this went into the project, 270 random messes in simulation, with things knocked over or rolled away, were all tidied up, and never was one reported as done when it wasn't. In repeated runs with things knocked over between cycles, all 70 cycles carried on and 69 were complete.
+
+On the real arm, on the morning of December 27: with the tall ring and the peg both lying down, the arm recognised them and stood up first the ring, then the peg, 154 seconds in all. The ring went up at the first try; the peg was first put down 20 degrees off and had to be turned once more.
+
+<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-ring-stack/tidy.jpg" src="../images/so101-ring-stack/tidy.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>The first automatic tidy-up on the real arm, at 3 times the speed: the tall ring first, then the peg. Left: the camera above the desk. Right: the camera on the wrist.</figcaption></figure>
+
+### 12.3 A fallen stack that would not stand up
+
+Next, with both rings on, the arm knocked the whole stack over itself. The first version tried to pull the rings off one by one. On the real arm it gripped and put down again and again for about 6 minutes, until it was stopped.
+
+<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-ring-stack/stack-fail.jpg" src="../images/so101-ring-stack/stack-fail.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>The first way of handling a fallen stack, at 10 times the speed: grip the tall ring and pull, fail, put it down and try again.</figcaption></figure>
+
+So instead it now grips the tall ring and stands up the whole stack, base and flat ring included. The stack's centre of gravity is low, so from about 20 degrees off upright it stands by itself. The first two tries still failed: in the recording the hand, after gripping, moved 2 or 3 cm inward and stopped; the rest of the motion never happened, and the program let go without checking.
+
+What stopped it was the wrist camera. With the camera on the inner side of the hand, moving inward runs it into the arm's own base. Turning the wrist 180 degrees, so that the camera faces outward, lets the hand come about 4 cm further in. Two changes followed: the camera faces outward while things are stood up, and every part of the motion is checked for having finished; if not, the fingers stay closed. On the next real try the fallen stack stood up at once, with both rings still on the peg.
+
+<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-ring-stack/stack-up.jpg" src="../images/so101-ring-stack/stack-up.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>After the change: a fallen stack stood up at the first try, at real speed. Left: the camera above the desk. Right: the camera on the wrist.</figcaption></figure>
+
+## 13 Discussion
 
 - **Watch the recording even when it worked.** The rings were on and the photo check passed. Judged by the result alone, the first run was a success. The flaws were all in how it got there.
 - **What the simulation lacks, it cannot warn about.** In the first task it lacked the friction of the joints, this time a base that can tip.
 - **Joint readings assume that the base stays put.** When it does not, they raise no error; they just give a wrong number. Something else has to check them.
 - **If force is not needed, don't use it.** Gravity is quite enough to take a ring to the bottom.
+- **Only many runs show what one run cannot.** The corrupted packet and the difference in scale only turned up after dozens of cycles.
+- **Never failing is hard; cleaning up after a failure is more realistic.**
+- **What the simulation does not draw still gets in the way.** The camera running into the arm's base is one example.
 
-## 12 Current state and future work
+## 14 Current state and future work
 
-- The real arm has done the full task 3 times, with both rings on each time. The first used the old motion and the tall ring was partly luck; the other two used the new motion, and in each one ring needed a second try.
-- Aiming is still not good enough. In some directions the photo and the arm disagree sideways by 2 to 3 mm, and the cause is not clear yet.
-- In simulation the new motion still fails when positions are off by more than about 4 mm.
-- There have not been many runs in a row, nor many different layouts.
+- The real arm ran 36 cycles in one day, 31 of them complete (section 11).
+- It has stood up a tall ring, a peg and a whole stack on its own on the real arm. Repeated runs with things knocked over are not reliable yet: once the flat ring rolled more than 40 cm away, out of reach; once it jammed while putting the flat ring on and the arm kept pushing down, and was stopped.
+- Two changes are under way, so far only in simulation: every downward move is limited in force; and when a ring misses, instead of putting it down and gripping it again, the arm looks with the wrist camera and tries again on the spot.
+- Gemini has not directed the repeated runs or the tidying up yet.
 
-Next, the arm will take a look at the post and the ring in its fingers with the wrist camera just before scooping, and correct its path on the spot. After that come several runs in a row with everything moved around.
+Next, the changes go onto the real arm, with many cycles and things knocked over on purpose, and then Gemini directs several runs in a row.
 
 For now there is only one peg. The real Tower of Hanoi needs three, with rings moving back and forth between them. That is for later.
 

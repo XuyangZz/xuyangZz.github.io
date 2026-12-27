@@ -28,7 +28,7 @@ The roles are the same too. A local program reads the photos, works out position
 
 "Zero-shot" again means no demonstrations and no trained model. The first run on the real arm did not work (section 7). After the way of moving and one check were changed, the first complete swap went in at once; the joint friction used for that change was measured from the log of the failed run.
 
-One swap goes like this: take a photo, grip the part of the bar that sticks out, lift it halfway, push the box a little, pull the bar out, move above the next slot, aim, insert, let go, close the fingers once to check, and take another photo. Pushing the box and closing the fingers look unnecessary; the reasons follow below.
+One swap goes like this: take a photo, grip the part of the bar that sticks out, lift it halfway, push the box a little, pull the bar out, move above the next slot, take a look to aim, insert, let go, close the fingers once to check, and take another photo. Pushing the box and closing the fingers look unnecessary; the reasons follow below.
 
 ### 2.1 What the rules are
 
@@ -38,8 +38,8 @@ The rules are programs Claude wrote, not a learned model:
 | --- | --- |
 | Seeing | Where the box is, which way it faces, which slot holds the bar: find the box in the photo from the measured sizes; the slot with a shadow in it is the empty one |
 | Deciding | Fixed program: move the bar to the empty one |
-| Moving | Push the box until the slot wall rests against the bar and track where it went from the joint readings; aim above the slot, then insert |
-| Checking | Rise just above the bar and close the fingers: fully in only if they close on nothing |
+| Moving | Push the box until the slot wall rests against the bar and track where it went from the joint readings; near the box the elbow does not move; above the slot the wrist camera measures the offset, then insert |
+| Checking | Push in a little and see how far the hand sinks before going on; after letting go, rise just above the bar and close the fingers: fully in only if they close on nothing |
 | Verifying | A new photo: the bar is in the target slot and the box moved no more than 25 mm |
 | Guardrails | Same as in the first task |
 
@@ -63,6 +63,8 @@ The text given to it says explicitly that a grey rectangle is an empty slot, not
 | The arm stopped in mid-air with the bar in its hand | One of the checks had raised a false alarm, so it was removed |
 | The arm kept shaking and shook the box with it | Make up for friction and weight in advance, one continuous move |
 | 3 seconds of pointless waiting above the box before gripping | Removed |
+| The real elbow is stickier than in simulation and its jumps drag the bar out | Keep the elbow still near the box |
+| Before inserting there was no way to tell whether the bar was lined up | Look once with the wrist camera; if it does not sink, lift and look again |
 
 There were two smaller ones, both met in the simulation: with the default settings of the simulator, a bar held in the fingers slowly tilts by itself; and when the box stood almost crosswise, the program mixed up the left and the right slot and put the bar down outside the box.
 
@@ -176,23 +178,56 @@ The next real run was in the early evening of December 24, this time not half of
 
 Two thirds of the 26 seconds saved come from no longer stopping, not from moving faster.
 
-The log of that run showed three more things to smooth out. Before gripping, the hand waited above the box for 3 seconds for no reason. Setting the force that carries the arm before it starts avoids a small hitch. And the bar can go straight down, with some wiggling only when it gets stuck. All three have been changed, but so far only tested in the simulation, where all 112 runs succeeded.
+The log of that run showed three more things to smooth out. Before gripping, the hand waited above the box for 3 seconds for no reason. Setting the force that carries the arm before it starts avoids a small hitch. And the bar can go straight down, with some wiggling only when it gets stuck. All three have been changed, but so far only tested in the simulation, where all 112 runs succeeded. That simulation had too smooth an elbow, though (section 9).
 
-## 9 Discussion
+## 9 Redoing the insertion with the real elbow's friction
+
+### 9.1 The problem
+
+The real elbow is stickier than the simulated one was: it takes about twice the sliding friction to start moving, and it jumps when it does. A jump next to the box shakes the box and drags a half-inserted bar back out. So the simulated elbow was made as sticky as the real one, and the box, the friction, the camera angle and so on were all drawn at random within what the real arm may do. The version that ran on the real arm on December 24 then succeeded in only 23 of 49 runs.
+
+### 9.2 What changed
+
+- **The elbow stays still near the box.** From going down to the bar until lifting after letting go, the shoulder and wrist do all the work, and the hand leans a few degrees. When the elbow needs a new angle, it gets it in free air above the box.
+- **Look before inserting.** The hand stops 3 mm above the slot. The wrist camera sees the lower edge of the bar and the slot in the same picture, so the offset can be read directly and corrected before going down.
+- **Go down a little and see how far the hand sank.** Push in 4 mm: if the hand has sunk more than 2.4 mm, both ends are in and it carries on to the bottom; otherwise it lifts, looks again, up to 4 times.
+- **If the box has been knocked away,** move the bar aside and find the box again with the overhead camera.
+- **Recalibrate the camera every time.** The cable bends the wrist camera by 2 to 4 degrees, so after every grip, while the bar is still standing in its slot, it is calibrated once more.
+
+### 9.3 Results in simulation
+
+The position and weight of the box, the friction of the mat, the stickiness of the elbow and the bend of the camera are drawn at random for every run, within what the real arm may do.
+
+| | The 24 December version | The current version |
+| --- | --- | --- |
+| Swaps that worked | 23 of 49 | 416 of 416 |
+| In at the first try | not counted | 413 |
+| Time per swap | 26.5 s | 17 s |
+| Longest pause | 3.6 s | 0.8 s |
+
+With the box knocked 0.5 to 2.5 cm away while the bar hangs in the air, the arm found it again 31 times out of 32. Ten swaps in a row, 8 such sets, all succeeded. Without a usable wrist camera it falls back to the overhead camera: 48 out of 48.
+
+<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-slot-swap/wrist-look-en.jpg" src="../images/so101-slot-swap/wrist-look-en.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>Simulation, the same layout and the same sticky elbow. Left: the version that ran on the real arm on 24 December. Right: the current one. Top right of each: what the wrist camera sees.</figcaption></figure>
+
+The new motion has not run on the real arm yet.
+
+## 10 Discussion
 
 - **Not fixing the box led to a better method.** With the box taped down, rocking the bar to find the walls would have been enough, but it would need new tape every time the box moves. Leaving it loose is what led to pushing it along and working out where it went.
 - **Passing the program's own test does not mean it looks right.** Every step ended where it should, and together they shook. Standing next to the arm, you see it at once.
 - **Checks can be wrong too.** Pressing down once more was meant to make things safer, and it pulled out a bar that was already in. Before adding a check, think about what could fool it.
 - **What you cannot see, touch.** A photo cannot tell a leaning bar from a straight one. Closing the fingers once can.
+- **A simulation smoother than the real arm gives success rates that don't count.** Tested with the real stickiness and friction, the version that had looked fine succeeded less than half the time.
 
-## 10 Limitations and future work
+## 11 Limitations and future work
 
 - The real arm has done the complete swap only once. It worked. Swapping back from right to left, other positions, other angles and several swaps in a row have not been tried on the real arm yet.
-- The weight of the box and the friction of the desk mat are estimates, not measurements. With a very grippy mat and a very light box, 4 of 28 runs in the simulation failed. The touch after letting go caught all of them, so none was reported as a success.
+- The weight of the box and the friction of the desk mat are estimates, not measurements; the simulation draws them at random within a range.
+- The new motion of section 9 has not run on the real arm yet.
 - The box has to face the base or be turned clockwise. Turned the other way, the wrist would have to twist to its other side, and I have not checked yet whether the camera cable is long enough for that.
 - Gemini has not directed this task on the real arm yet.
 
-Next I will move the box, swap in the other direction and do several swaps in a row, and then let Gemini decide.
+Next I will run the new motion once on the real arm with the box in a new place, then several swaps in a row, and then let Gemini decide.
 
 The third task is in the next post: [[so101-ring-stack|putting rings on a peg]].
 
