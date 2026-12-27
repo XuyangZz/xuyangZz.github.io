@@ -1,8 +1,8 @@
 ---
-title: Slot Swap with a Robot Arm: Moving a White Bar to the Next Slot
+title: Hands for Gemini (2): Align and Insert — a Bar into the Next Slot
 date: 2026-12-25
 ---
-# Slot Swap with a Robot Arm: Moving a White Bar to the Next Slot
+# Hands for Gemini (2): Align and Insert — a Bar into the Next Slot
 
 The second task: a white box with two slots side by side and a white bar standing in the left one. The arm has to pull the bar out and put it into the right one. The bar is as white as the box, there is only 1 mm of play on each side, and the box just stands on the desk, so it slides at the slightest touch.
 
@@ -22,7 +22,7 @@ The [[so101-cube-plate|previous post]] covers the first task, putting a red cube
 
 ## 2 Method and rules
 
-The overall approach is the same as in the first task: write the rules and get them working in simulation, measure a few numbers, let a fixed program decide on the real arm first, then hand over to Gemini. The details, and the question of whether this counts as a harness, are in the [[so101-cube-plate|previous post]]. This task has reached the third step: on the real arm the fixed program made the decision, and Gemini has only looked at photos offline.
+The overall approach is the same as in the first task: write the rules and get them working in simulation, measure a few numbers, let a fixed program decide on the real arm first, then hand over to Gemini. The details, including the harness around the model, are in the [[so101-cube-plate|previous post]]. This task has reached the third step: on the real arm the fixed program made the decision, and Gemini has only looked at photos offline.
 
 The roles are the same too. A local program reads the photos, works out positions and drives the joints. Claude (Anthropic's AI) writes the code, runs the simulations and reads the data, and asks me before every power-up. I measure things, place the box and stand by the power switch.
 
@@ -30,7 +30,7 @@ The roles are the same too. A local program reads the photos, works out position
 
 One swap goes like this: take a photo, grip the part of the bar that sticks out, lift it halfway, push the box a little, pull the bar out, move above the next slot, take a look to aim, insert, let go, close the fingers once to check, and take another photo. Pushing the box and closing the fingers look unnecessary; the reasons follow below.
 
-### 2.1 What the rules are
+### 2.1 The rules of the local program
 
 The rules are programs Claude wrote, not a learned model:
 
@@ -43,7 +43,7 @@ The rules are programs Claude wrote, not a learned model:
 | Verifying | A new photo: the bar is in the target slot and the box moved no more than 25 mm |
 | Guardrails | Same as in the first task |
 
-### 2.2 What Gemini can and cannot do
+### 2.2 Gemini's permissions
 
 Once Gemini is connected, it gets a close-up of the box with the contrast raised, the instruction and the results of the earlier steps, and answers which slot holds the bar, which one to move it to, and why. It does not touch the motion either; if its answer disagrees with local recognition, the arm does not move.
 

@@ -1,8 +1,8 @@
 ---
-title: Gemini Directs a Robot Arm to Place a Red Cube on a Plate
+title: Hands for Gemini (1): Pick and Place — a Cube onto a Plate
 date: 2026-12-25
 ---
-# Gemini Directs a Robot Arm to Place a Red Cube on a Plate
+# Hands for Gemini (1): Pick and Place — a Cube onto a Plate
 
 A small desktop robot arm, a red cube, a white plate. Gemini looks at photos and decides the next step; a local program does the moving. It took less than two days to get from writing the plan to a run that was both steady and quick, with a dozen or so problems on the way.
 
@@ -36,7 +36,7 @@ The goal is for Gemini to look, judge and decide. Letting a model direct the rea
 
 "Zero-shot" here means that no demonstrations were collected on the real arm and no model was trained. It does not mean that it worked the first time the power was on: calibration only went through at the third power-up, and once along the way the fingers closed on nothing. Once calibrated, the first complete run succeeded.
 
-### 2.2 What the rules are
+### 2.2 The rules of the local program
 
 The rules are Python code that Claude wrote line by line, not a model learned from data. The requirements came from me: nothing fixed down, things placed anywhere. By what they look after, there are five layers:
 
@@ -48,7 +48,7 @@ The rules are Python code that Claude wrote line by line, not a model learned fr
 | Guardrails | The whole path is checked point by point first: joint limits, fingertips at least 3 mm above the desk, inside the work area; each joint at most 40 degrees per second; more than 12 degrees off the command for 0.25 s stops the arm |
 | Checking | A new photo; the cube counts only within 35 mm of the plate's centre |
 
-### 2.3 What Gemini can and cannot do
+### 2.3 Gemini's permissions
 
 With Gemini, only the "deciding" layer changes. At every step it gets an overhead photo, the instruction (given in Chinese: "Put the cube on the white plate"), the list of objects, whether the hand holds something and the results of the earlier steps, and hands back an answer in a fixed format.
 
@@ -77,22 +77,22 @@ In that real run its points were 0.9 to 2.2 mm from local recognition. That is o
 
 We eventually want Gemini to take over recognition and judgement as well. For now it decides and points roughly; the exact millimetres and "is it done" are still the local program's call.
 
-### 2.4 Why the motion is just as smooth with Gemini
+### 2.4 Deciding and moving are separate
 
-Because the motion never goes through it. Gemini answers once per step, and only then does the arm move, driven by the same local code; while it thinks, the arm waits at the photo position. Whoever decides, the movements are the same, with a few seconds of extra waiting at each decision.
+The motion never goes through Gemini. Gemini answers once per step, and only then does the arm move, driven by the local code; while Gemini thinks, the arm waits at the photo position. So the movements are just as smooth whoever decides; the only difference is a few seconds of extra waiting at each decision.
 
 For this task, Gemini's run on the real arm came before the change to continuous motion (section 6). The two have run together on the real arm in [[so101-ring-stack|the third task]].
 
-### 2.5 Is this a harness?
+### 2.5 The harness around the model
 
-Yes. A harness usually means the program wrapped around a large model: it gives the model its observations, limits what it can do, carries the choice out, checks the result and feeds it back. What we wrote is exactly that layer. Whatever makes the decisions can be swapped, even for a fixed program, without touching the rest.
+A large model cannot move an arm by itself. Our program wraps around it: it gives the model a photo and the task, limits what it can do, carries its choice out, checks the result and tells it what happened. A layer like this is usually called a harness. Whatever makes the decisions can be swapped, even for a fixed program, without touching this layer.
 
 ![How one decision turns into motion. The orange box makes the decision, the fixed program or Gemini; the blue boxes are our code](../images/so101-method/method-en.svg)
 
-Three caveats, so as not to overstate it:
+It has three limits at present:
 
-- It is written for these tasks. A new task needs new measurements and new seeing and moving code.
-- Gemini does very little inside it. Here it mostly decides to pick before placing, and says which object is which.
+- It is written for these tasks. A new task needs new measurements and new code for seeing and moving.
+- Gemini decides very little inside it. In this task it mostly decides to pick before placing, and says which object is which.
 - Without Gemini, the fixed program finishes the task just the same. The skill of the hand lives in the local code, not in the model.
 
 ## 3 Summary of problems

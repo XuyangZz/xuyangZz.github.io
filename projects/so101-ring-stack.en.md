@@ -1,8 +1,8 @@
 ---
-title: Tower of Hanoi for a Robot Arm: Putting Two Rings on a Peg
+title: Hands for Gemini (3): Thread and Set Upright — the Tower of Hanoi
 date: 2026-12-26
 ---
-# Tower of Hanoi for a Robot Arm: Putting Two Rings on a Peg
+# Hands for Gemini (3): Thread and Set Upright — the Tower of Hanoi
 
 A peg, a flat ring and a tall ring on a desk. The arm has to put the big one on first, then the small one. There is half a millimetre of play on each side of the post, and the arm itself is off by two or three.
 
@@ -30,7 +30,7 @@ The overall approach is the same as in [[so101-cube-plate|the first task]]: writ
 
 "Zero-shot" again means no demonstrations and no trained model. In the first complete run both rings went on at the first try, but the tall one was partly luck (section 6). After the motion was changed there were two more runs; both rings went on each time, with one ring needing a second try in each (sections 9 and 10). Running many cycles in a row and standing fallen parts up are covered in sections 11 and 12.
 
-### 2.1 What the rules are
+### 2.1 The rules of the local program
 
 The rules are programs Claude wrote, not a learned model:
 
@@ -46,7 +46,7 @@ The rules are programs Claude wrote, not a learned model:
 
 The check on the base feet was added just before the run directed by Gemini; the wrist camera check and the tidying up came later, with the repeated runs.
 
-### 2.2 What Gemini can and cannot do
+### 2.2 Gemini's permissions
 
 With Gemini, only the "deciding" layer changes. It gets a photo of the part of the desk the arm can reach (cut out and enlarged), the instruction "put both rings on the peg, the big one at the bottom, the small one on top" (given in Chinese), a description of what the peg and rings look like from above, and the results of the earlier steps.
 
