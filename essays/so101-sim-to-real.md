@@ -21,7 +21,7 @@ A real arm adds joints that stick, a camera that disagrees with the arm, and par
 - **Cameras:** one overhead, one on the wrist.
 - **Parts:** nothing is fixed down, neither the slot box nor the peg.
 - **Code:** about 11k lines of Python (644 KB), so not that tiny.
-- **Learning:** no RL training, and no neural net drives the arm. The only learned part is a 34 KB linear classifier.
+- **Learning:** no RL training, and no neural net drives the arm. The only learned part is a 34 KB linear classifier. The 34 KB linear classifier runs only on the real arm. From a fixed patch of the wrist camera image, it decides whether the held flat ring is level or tipped up on the right or left. If tipped, the arm levels it on the table before placing it on the peg.
 - **Run time:** the long unattended runs cost no tokens. A few earlier single runs used Gemini Robotics-ER to choose the next step from a photo. It never produced motion.
 
 ## Results on real hardware
