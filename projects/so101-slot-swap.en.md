@@ -6,7 +6,7 @@ date: 2026-12-25
 
 **Update (December 29):** the real arm has since done 30 unattended round trips between the slots, and all 30 succeeded. The text below is the record from when this was written.
 
-<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-slot-swap/rounds30.jpg" src="../images/so101-slot-swap/rounds30.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>Later, 30 round trips between the slots on the real arm: overhead camera, 30x speed.</figcaption></figure>
+<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-slot-swap/rounds30.jpg" src="../images/so101-slot-swap/rounds30.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>Later, 30 round trips between the slots on the real arm: overhead camera, 30x speed. From about 0:42, the arm sets the white bar down on the table a few times: the bar had gone crooked, so the arm puts it down and grips it squarely again before carrying on.</figcaption></figure>
 
 The second task: a white box with two slots side by side and a white bar standing in the left one. The arm has to pull the bar out and put it into the right one. The bar is as white as the box, there is only 1 mm of play on each side, and the box just stands on the desk, so it slides at the slightest touch.
 
