@@ -98,5 +98,5 @@ title: Heuristic Learning 过得了 Sim-to-Real 吗？
 每一步的细节在本博客的 Projects 里：
 
 - [[so101-cube-plate|夹取与放置：方块放进盘子]]
-- [[so101-slot-swap|对准与插入：白条换槽]]（写于 30 轮连做之前）
+- [[so101-slot-swap|对准与插入：白条换槽]]（已补上 30 轮连做的结果）
 - [[so101-ring-stack|套环与扶正：汉诺塔]]

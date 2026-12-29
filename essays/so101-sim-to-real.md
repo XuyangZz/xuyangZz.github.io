@@ -100,5 +100,5 @@ Still, big networks may not be the only route to tight-clearance manipulation.
 The day-by-day details are under Projects on this blog:
 
 - [[so101-cube-plate|Pick and place: a cube onto a plate]]
-- [[so101-slot-swap|Align and insert: the bar between slots]] (written before the 30-round run)
+- [[so101-slot-swap|Align and insert: the bar between slots]] (updated with the 30-round run)
 - [[so101-ring-stack|Thread and set upright: the rings]]

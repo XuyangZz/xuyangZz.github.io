@@ -4,6 +4,8 @@ date: 2026-12-25
 ---
 # Hands for Gemini (2): Align and Insert — a Bar into the Next Slot
 
+**Update (December 29):** the real arm has since done 30 unattended round trips between the slots, and all 30 succeeded. The text below is the record from when this was written.
+
 The second task: a white box with two slots side by side and a white bar standing in the left one. The arm has to pull the bar out and put it into the right one. The bar is as white as the box, there is only 1 mm of play on each side, and the box just stands on the desk, so it slides at the slightest touch.
 
 From settling on a plan to the first complete swap on the real arm took 25 hours. This post starts with the method and the rules, then goes through the problems one by one: what each was, what caused it, and what fixed it.
@@ -221,13 +223,13 @@ The new motion has not run on the real arm yet.
 
 ## 11 Limitations and future work
 
-- The real arm has done the complete swap only once. It worked. Swapping back from right to left, other positions, other angles and several swaps in a row have not been tried on the real arm yet.
+- When this was written, the real arm had done the complete swap only once, and it worked. Swapping back from right to left, other positions, other angles and several swaps in a row had not been tried yet. It has since done 30 unattended round trips, all successful.
 - The weight of the box and the friction of the desk mat are estimates, not measurements; the simulation draws them at random within a range.
 - The new motion of section 9 has not run on the real arm yet.
 - The box has to face the base or be turned clockwise. Turned the other way, the wrist would have to twist to its other side, and I have not checked yet whether the camera cable is long enough for that.
 - Gemini has not directed this task on the real arm yet.
 
-Next I will run the new motion once on the real arm with the box in a new place, then several swaps in a row, and then let Gemini decide.
+The plan at the time was to run the new motion once on the real arm with the box in a new place, then several swaps in a row, and then let Gemini decide.
 
 The third task is in the next post: [[so101-ring-stack|putting rings on a peg]].
 
