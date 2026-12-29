@@ -6,6 +6,8 @@ date: 2026-12-25
 
 **更新（12 月 29 日）：** 这个任务后来在真机上无人值守连做往返 30 轮，30 轮全部成功。下文是写这篇时的记录。
 
+<figure><video controls muted loop playsinline preload="metadata" poster="../images/so101-slot-swap/rounds30.jpg" src="../images/so101-slot-swap/rounds30.mp4" style="display:block;width:100%;border-radius:6px"></video><figcaption>后来在真机上连着换槽 30 轮：头顶相机，30 倍速。</figcaption></figure>
+
 第二个任务：一个白盒子，上面两个并排的槽，一根白条插在左边那个。要让机械臂把它拔出来，插进右边那个。白条和盒子一样白，缝隙每边只有 1 毫米，盒子只是放在桌上，一碰就跑。
 
 从定下方案到真机第一次完整换槽，用了 25 个小时。下面先讲做法和规则，再按问题记录过程：是什么，原因是什么，怎么改的。
