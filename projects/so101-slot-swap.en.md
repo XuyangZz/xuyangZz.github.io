@@ -24,6 +24,8 @@ The [[so101-cube-plate|previous post]] covers the first task, putting a red cube
 
 ![Sizes of the box and the bar, which I measured with calipers](../images/so101-slot-swap/size-en.svg)
 
+![The real parts for the slot swap and the ring stacking. Top: the box with two slots and the white bar. Bottom: the post and rings from the stacking task.](../images/so101-slot-swap/parts-photo.jpg)
+
 ## 2 Method and rules
 
 The overall approach is the same as in the first task: write the rules and get them working in simulation, measure a few numbers, let a fixed program decide on the real arm first, then hand over to Gemini. The details, including the harness around the model, are in the [[so101-cube-plate|previous post]]. This task has reached the third step: on the real arm the fixed program made the decision, and Gemini has only looked at photos offline.

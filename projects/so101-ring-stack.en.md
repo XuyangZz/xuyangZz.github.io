@@ -18,6 +18,8 @@ This is the third of three tasks, and the roles are the same as in [[so101-cube-
 
 ![Section through the three parts, in millimetres, measured by me. The hole is 10, the post 9, which leaves 0.5 on each side](../images/so101-ring-stack/parts-en.svg)
 
+![The real parts for the slot swap and the ring stacking. Top: the box with two slots and the white bar. Bottom: the post and rings from the stacking task.](../images/so101-slot-swap/parts-photo.jpg)
+
 Three things make it hard:
 
 - **Little play.** 0.5 mm on each side, while the arm is off by 2 to 3 mm.
