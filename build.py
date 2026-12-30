@@ -28,7 +28,7 @@ SITE_URL = "https://xuyangzz.github.io"
 AUTHOR = "XuyangZz"
 
 # The home page.
-BIO = "I make a small robot arm do what I ask, and write down what breaks."
+BIO = "Bringing robots into every home."
 ABOUT = """
 <p>I am a second-year graduate student, and my research interest is embodied AI for robots. I want a robot that can take any command a person gives, in any setting, and carry it out reliably, safely, efficiently and to a high standard.</p>
 """
