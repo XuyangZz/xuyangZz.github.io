@@ -4,7 +4,7 @@ My blog: https://xuyangzz.github.io
 
 | Folder | Section | What goes there | In RSS |
 | --- | --- | --- | --- |
-| `essays/` | Essays | Finished thinking on one topic | Yes |
+| `essays/` | Writing | Finished thinking on one topic | Yes |
 | `projects/` | Projects | Build logs: process, problems, fixes (one file per project) | Yes |
 | `daily/` | Daily Log | Raw notes on what I learned that day | No |
 
@@ -31,6 +31,8 @@ Front matter is optional if the file name holds the date (`2026-12-23.md`). Othe
 ---
 title: My title
 date: 2026-12-23
+subtitle: One sentence shown under the title   # optional
+summary: A sentence or two for the lists       # optional
 draft: true   # leaves it off the site
 ---
 ```

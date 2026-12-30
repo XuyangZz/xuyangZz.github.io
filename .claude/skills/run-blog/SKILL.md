@@ -32,7 +32,7 @@ Open http://localhost:8000. Rebuild after each edit.
 
 ## Check the look
 
-For a change to CSS or layout, also open the changed page in a browser (Playwright if available) at 1280px and 390px wide, and in both light and dark color schemes.
+For a change to CSS or layout, also open the changed page in a browser (Playwright if available) at 1280px and 390px wide. The site is light only.
 
 ## Before pushing
 
